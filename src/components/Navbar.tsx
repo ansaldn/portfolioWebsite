@@ -32,7 +32,7 @@ const Navbar = () => {
           />
           <span className="site-nav__brand-text">
             <span className="site-nav__brand-name">David Ansa</span>
-            <span className="site-nav__brand-tag">cyber · iam · cloud</span>
+            <span className="site-nav__brand-tag">iam architect · iga · pam</span>
           </span>
         </Link>
 

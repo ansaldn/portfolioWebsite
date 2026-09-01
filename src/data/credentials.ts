@@ -28,7 +28,7 @@ export interface EducationItem {
 export const credentials: Credential[] = [
   {
     id: "ms-iam-admin",
-    name: "Identity and Access Administrator Associate",
+    name: "Identity and Access Administrator Associate (SC-300)",
     issuer: "Microsoft",
     issued: "Jan 2024",
     expires: "Jan 2026",
@@ -61,13 +61,23 @@ export const credentials: Credential[] = [
   },
   {
     id: "az-900",
-    name: "Microsoft Certified: Azure Fundamentals",
+    name: "Microsoft Certified: Azure Fundamentals (AZ-900)",
     issuer: "Microsoft",
     issued: "Jan 2021",
     status: "lifetime",
     blurb:
       "Cloud fundamentals across Azure compute, networking, storage, identity, governance, and pricing.",
     tags: ["Microsoft", "Azure"],
+  },
+  {
+    id: "bpss",
+    name: "BPSS cleared",
+    issuer: "UK Baseline Personnel Security Standard",
+    issued: "Current",
+    status: "active",
+    blurb:
+      "Baseline UK personnel security clearance — eligible to obtain SC or DV where a contract requires it.",
+    tags: ["Clearance", "UK"],
   },
 ];
 

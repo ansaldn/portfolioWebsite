@@ -6,17 +6,21 @@ const HeroSection = () => {
     <section className="hero">
       <div className="container-narrow hero__inner">
         <div className="hero__copy">
-          <span className="eyebrow">CYBERSECURITY · IAM · CLOUD</span>
+          <span className="eyebrow">IGA · ACCESS MANAGEMENT · PRIVILEGED ACCESS</span>
           <h1 className="hero__title">
-            Identity &amp; access security,{" "}
-            <span className="hero__title-accent">delivered.</span>
+            Identity governance,{" "}
+            <span className="hero__title-accent">architected and built.</span>
           </h1>
           <p className="hero__lede">
-            I'm <strong>David Ansa</strong> — a senior cybersecurity engineer
-            specialising in Identity &amp; Access Management. I help commercial
-            and government organisations modernise their identity stack,
-            integrate acquisitions, and meet SOC 2 / FedRAMP requirements
-            without breaking the user experience.
+            I'm <strong>David Ansa</strong> — an Identity &amp; Access
+            Management architect who designs the governance capability and then
+            delivers it. Five years specialising in identity across estates of{" "}
+            <strong>3,000 to 30,000+ users</strong>, in regulated and
+            nationally significant environments: UK critical national
+            infrastructure, the Lloyd's of London market, US federally
+            accredited health data, and NYSE-listed gaming. Equally comfortable
+            briefing a CISO on identity posture and debugging a SCIM payload
+            the same afternoon.
           </p>
           <div className="hero__cta">
             <Link to="/clients" className="btn btn-primary btn-lg">
@@ -28,16 +32,16 @@ const HeroSection = () => {
           </div>
           <div className="hero__stats">
             <div className="hero__stat">
-              <span className="hero__stat-value">10+</span>
-              <span className="hero__stat-label">clients delivered</span>
+              <span className="hero__stat-value">30,000+</span>
+              <span className="hero__stat-label">identities under governance</span>
             </div>
             <div className="hero__stat">
-              <span className="hero__stat-value">8,000+</span>
-              <span className="hero__stat-label">users managed (Convatec)</span>
+              <span className="hero__stat-value">5 yrs</span>
+              <span className="hero__stat-label">identity specialism</span>
             </div>
             <div className="hero__stat">
-              <span className="hero__stat-value">SOC 2 + FedRAMP</span>
-              <span className="hero__stat-label">control programmes</span>
+              <span className="hero__stat-value">SOX · SOC 2 · FedRAMP</span>
+              <span className="hero__stat-label">regulated delivery</span>
             </div>
           </div>
         </div>
@@ -52,13 +56,14 @@ const HeroSection = () => {
             </div>
             <pre className="hero__terminal-body">
 {`$ whoami
-david.ansa@cybersecurity ~ % iam.profile
+david.ansa@identity ~ % iam.profile
 
-  role       : Senior IAM Engineer
-  focus      : Okta · Entra · SailPoint
-  compliance : SOC 2 Type II · FedRAMP
-  speciality : M&A IAM integration
-  open_to    : commercial + government work
+  role       : Head of IAM · IAM Architect
+  focus      : IGA · Access Mgmt · Privileged Access
+  platforms  : SailPoint ISC · Okta · Entra ID
+  regulated  : SOX ITGC · SOC 2 · FedRAMP
+  scale      : 3,000 – 30,000+ identities
+  open_to    : architecture + head of IAM roles
 
 $ _`}
             </pre>

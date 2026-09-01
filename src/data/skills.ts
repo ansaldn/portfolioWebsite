@@ -7,84 +7,85 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Identity & Access",
+    title: "Identity Governance (IGA)",
     skills: [
-      "Okta (Classic + OIE)",
+      "SailPoint Identity Security Cloud",
+      "SailPoint IdentityNow",
       "Okta Identity Governance",
+      "Entra ID Governance",
+      "Access certification campaigns",
+      "Access request & approval",
+      "Roles & access profiles",
+      "Entitlement modelling",
+      "Joiner–mover–leaver",
+      "Transforms & aggregation",
+      "Search API · workflows · forms",
+    ],
+  },
+  {
+    title: "Access Management",
+    skills: [
+      "Okta (Classic + Identity Engine)",
+      "Authentication policy",
+      "Device assurance",
+      "Adaptive MFA",
+      "Okta Lifecycle Management",
       "Okta Workflows",
       "Microsoft Entra ID",
-      "SailPoint IdentityNow",
-      "Azure AD",
-      "Active Directory",
-      "SSO",
-      "SCIM",
-      "MFA",
-      "RBAC",
-      "PAM",
+      "Conditional Access",
+      "Tenant-to-tenant migration",
+      "SAML 2.0 · OIDC · OAuth 2.0",
+      "SCIM 2.0 (incl. custom connectors)",
     ],
   },
   {
-    title: "Security & Compliance",
+    title: "Privileged Access",
     skills: [
+      "HashiCorp Vault",
+      "Okta Privileged Access",
+      "Entra Privileged Identity Management",
+      "Endpoint privilege elevation",
+      "Break-glass design",
+      "Privileged account onboarding",
+      "RBAC design",
+    ],
+  },
+  {
+    title: "Governance, Endpoint & Automation",
+    skills: [
+      "SOX ITGC",
       "SOC 2 Type II",
       "FedRAMP",
-      "NIST",
-      "ISO 27001",
-      "GRC",
-      "Risk assessment",
-      "Incident response",
-      "DLP",
-      "SIEM",
-    ],
-  },
-  {
-    title: "Endpoint & EDR",
-    skills: [
+      "NIST · ISO alignment",
+      "Jamf · Intune · simpleMDM",
+      "SCEP",
       "CrowdStrike Falcon",
       "Microsoft Defender (EDR/XDR)",
-      "Microsoft Sentinel",
-      "Microsoft Purview",
-      "Microsoft Intune",
-      "Jamf",
-      "simpleMDM",
-      "SCEP",
-    ],
-  },
-  {
-    title: "Cloud, Automation & AI",
-    skills: [
-      "AWS",
-      "Terraform",
-      "Kubernetes",
-      "Docker",
-      "Jenkins",
-      "Python",
-      "Bash",
-      "Slack APIs",
-      "Enterprise AI (SSO/SCIM)",
+      "SIEM integration",
+      "Python · Bash · Terraform",
     ],
   },
 ];
 
 export const valueProps = [
   {
-    headline: "Senior IAM expertise",
+    headline: "Architect who builds",
     detail:
-      "A decade across Okta (Classic and OIE), Microsoft Entra and SailPoint IdentityNow — SSO, MFA, SCIM provisioning, joiner/mover/leaver automation and governance — delivered at organisations from 2,000 to 8,000+ users, including as the named Okta SME on global rollouts.",
+      "I design the governance capability and then deliver it — from capability assessment and target-state design through to connector engineering, certification design and lifecycle automation. The roadmaps I write are ones I know can be delivered, because I've built them.",
   },
   {
-    headline: "Government-ready",
+    headline: "Governance at scale",
     detail:
-      "Hands-on SOC 2 Type II and FedRAMP delivery: policy authoring, control implementation across IAM, endpoint and data, continuous monitoring and audit prep — including the automated evidence pipelines that keep you compliant after the auditor leaves.",
+      "IGA across estates from 3,000 to 30,000+ identities: access models, entitlement structure, risk-tiered certification campaigns, JML automation and correlation logic for federated, multi-brand environments running multiple Okta tenants against a central hub.",
   },
   {
-    headline: "M&A IAM specialist",
+    headline: "Regulated environments",
     detail:
-      "IAM integration on multiple acquisitions — Hitachi Rail twice (construction and defence-adjacent) and Depop into Etsy — covering pre-deal due diligence, application consolidation, vendor and technical reviews, and licensing rationalisation that takes cost out of the combined estate.",
+      "Delivery inside SOX ITGC, SOC 2 Type II and FedRAMP scope — UK critical national infrastructure, the Lloyd's of London insurance market, US federally accredited health data and NYSE-listed gaming, including gambling-commission regulatory scope across jurisdictions.",
   },
   {
-    headline: "Endpoint, device & AI",
+    headline: "Privileged access",
     detail:
-      "Beyond identity: EDR rollouts (CrowdStrike Falcon, Microsoft Defender), MDM and SCEP across macOS and Windows, and SIEM onboarding — plus integrating enterprise AI tools securely via SSO/SCIM and scoping them to do something genuinely useful for the business.",
+      "Removing standing privilege without stopping delivery: time-bound, requestable and auditable elevation via HashiCorp Vault, Okta Privileged Access and Entra PIM, with break-glass procedures and vaulted privileged accounts.",
   },
 ];

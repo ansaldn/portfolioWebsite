@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="site-footer__brand">
           <div className="site-footer__name">David Ansa</div>
           <div className="site-footer__role">
-            Senior IAM / Cybersecurity Engineer · London, UK
+            Head of IAM / Identity &amp; Access Management Architect · London, UK
           </div>
         </div>
 

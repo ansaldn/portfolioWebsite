@@ -14,15 +14,16 @@ const ServicesPage = () => {
         <div className="container-narrow">
           <span className="eyebrow">B2B ENGAGEMENTS · COMMERCIAL + GOVERNMENT</span>
           <h1 className="services-hero__title">
-            Cybersecurity &amp; IAM consultancy,{" "}
+            Identity architecture,{" "}
             <span className="services-hero__title-accent">delivered end-to-end.</span>
           </h1>
           <p className="services-hero__lede">
-            I work with security, identity, and platform teams to modernise
-            their identity stack, integrate acquisitions, and stand up the
-            compliance programmes that win contracts. Below is a menu of how I
-            usually engage — pick the closest fit, or get in touch and we'll
-            shape something around what you actually need.
+            I work with security, identity and platform teams to design the
+            governance capability and then build it — IGA programmes,
+            privileged access, identity modernisation, M&amp;A integration and
+            the compliance programmes that win contracts. Below is a menu of
+            how I usually engage — pick the closest fit, or get in touch and
+            we'll shape something around what you actually need.
           </p>
           <div className="services-hero__cta">
             <Link to="/contact" className="btn btn-primary btn-lg">

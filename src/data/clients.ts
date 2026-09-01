@@ -52,51 +52,104 @@ export interface Client {
 
 export const clients: Client[] = [
   {
+    slug: "confidential-iga",
+    company: "Confidential engagement",
+    role: "Identity Governance Architect — SailPoint ISC Programme (Contract)",
+    start: "Jun 2026",
+    end: "Present",
+    location: "London, UK",
+    sector: "Gaming",
+    headline:
+      "Governance architecture for a multi-brand gaming group's SailPoint Identity Security Cloud programme, covering approximately 30,000 identities. Client name withheld until the engagement concludes.",
+    highlights: [
+      "Own the IGA architecture for a federated estate of ~30,000 identities across multiple brands",
+      "Designing the Workday cutover to authoritative source, with correlation logic to prevent duplicate identities at go-live",
+      "Operating within SOX ITGC and gambling-commission regulatory scope across multiple jurisdictions",
+    ],
+    stack: [
+      "SailPoint Identity Security Cloud",
+      "Okta",
+      "Workday",
+      "SCIM 2.0",
+      "JML automation",
+      "SOX ITGC",
+    ],
+    ribbons: ["Confidential", "IGA Architecture", "30,000+ identities"],
+    projects: [
+      {
+        title: "Governance architecture",
+        bullets: [
+          "Own the governance architecture for a SailPoint Identity Security Cloud deployment spanning multiple brands, each running its own Okta tenant against a central hub",
+          "Designing the Workday cutover to authoritative source, including identity profile precedence and correlation logic",
+          "Assessed the inherited role model and identified direct role-to-entitlement binding as material governance debt — it removes the abstraction layer certification and audit depend on at scale",
+        ],
+      },
+      {
+        title: "Lifecycle & connector engineering",
+        bullets: [
+          "Built joiner–mover–leaver and deprovisioning automation, including a distinct correlation model for privileged administrative accounts on a separate source",
+          "Engineered SCIM 2.0 provisioning to a supplier platform and isolated a connector conformance defect through controlled testing — PUT rather than PATCH on group membership, caused by absent discovery endpoints — then evidenced it to both vendors and drove remediation",
+        ],
+      },
+      {
+        title: "Detection & assurance",
+        bullets: [
+          "Established detection for access granted outside governance using native change-detection triggers with alerting — which surfaced a third-party tool provisioning directly and bypassing the approval path",
+          "Delivering within SOX ITGC and gambling-commission regulatory scope across multiple jurisdictions",
+        ],
+      },
+    ],
+  },
+
+  {
     slug: "epic-games",
     company: "Epic Games",
-    role: "IAM Engineer",
+    role: "IAM Engineer — Identity Governance and Privileged Access (Contract)",
     start: "Apr 2025",
     end: "Apr 2026",
     location: "USA (Remote, UK)",
     sector: "Gaming",
     headline:
-      "Strengthened global identity governance, access controls, and authentication for Epic's 24/7 player and developer platforms.",
+      "Governance and lifecycle automation across SailPoint IdentityNow and Okta for a global games business, including the developer privilege-elevation programme that removed standing local admin.",
     highlights: [
-      "Hit 90%+ SLA adherence on IAM tickets across non-US time zones",
-      "Automated JML lifecycle workflows through Okta + SailPoint IdentityNow",
-      "Led access-review campaigns in SailPoint IdentityNow and Azure AD for regulatory compliance",
+      "Designed and built the IdentityNow access model end to end — roles, access profiles, entitlements, request catalogue and segments",
+      "Led the developer endpoint privilege-elevation programme, replacing standing local admin with time-bound, auditable elevation",
+      "Ran risk-tiered access certification campaigns — audit-facing populations sustained 90%+ reviewer completion",
     ],
-    stack: ["Okta", "SailPoint IdentityNow", "Azure AD", "PAM", "SSO", "Governance"],
-    ribbons: ["Okta SME", "Global IAM"],
+    stack: [
+      "SailPoint IdentityNow",
+      "Okta",
+      "Okta Privileged Access",
+      "Entra PIM",
+      "HashiCorp Vault",
+      "Jamf",
+      "SCIM",
+    ],
+    ribbons: ["IGA", "Privileged Access"],
     logo: "/logos/epic-games.svg",
     projects: [
       {
-        title: "Lifecycle & governance",
+        title: "Identity governance",
         bullets: [
-          "Designed and implemented governance workflows to streamline the Joiner/Mover/Leaver process",
-          "Enhanced lifecycle management with automation across Okta and SailPoint IdentityNow",
-          "Led recurring access-review campaigns through SailPoint IdentityNow and Azure AD",
+          "Designed and built the IdentityNow access model end to end: roles, access profiles, entitlement structure, access request catalogue, and segments to scope catalogue visibility by population",
+          "Built custom SCIM integrations and account correlation logic to bring non-standard applications under governance",
+          "Ran a portfolio of recurring access certification campaigns on a risk-tiered basis; used comparative campaign performance to argue for retiring low-value campaigns rather than accepting 30–50% completion as the norm",
         ],
       },
       {
-        title: "Application security & SSO",
+        title: "Privileged access",
         bullets: [
-          "Migrated and onboarded business applications to SSO, raising application security posture",
-          "Handled escalated IAM requests and incidents to minimise business impact",
+          "Led the developer endpoint privilege-elevation programme — on-demand, time-bound local admin for macOS replacing permanent rights",
+          "Configured Okta Privileged Access and Entra PIM for elevated application role requests",
+          "Designed and documented break-glass procedures and onboarded privileged accounts into vaulted management",
         ],
       },
       {
-        title: "PAM & compliance",
+        title: "Access management & operations",
         bullets: [
-          "Drove continuous improvements in Privileged Access Management aligned with audit requirements",
-          "Partnered with adjacent teams to keep IAM/PAM aligned with organisational governance and regulators",
-        ],
-      },
-      {
-        title: "Global operations",
-        bullets: [
-          "Provided out-of-hours support across non-US time zones, ensuring uninterrupted IAM services",
-          "Achieved 90%+ SLA adherence on IAM tickets",
+          "Migrated business applications onto SSO",
+          "Held final escalation for complex identity incidents, sustaining 90%+ SLA adherence",
+          "Operated within a distributed IAM function across US and EMEA time zones",
         ],
       },
     ],
@@ -197,42 +250,44 @@ export const clients: Client[] = [
 
   {
     slug: "hitachi-rail",
-    company: "Hitachi Rail Europe",
-    role: "Okta Deployment Lead / Application Specialist",
+    company: "Hitachi Rail",
+    role: "Okta Deployment Lead / Application Security Specialist (Contract)",
     start: "Apr 2025",
     end: "Dec 2025",
-    location: "EU (Remote, UK)",
+    location: "Europe (Remote, UK)",
     sector: "Industry",
     headline:
-      "Led IAM integration on two large-scale M&A programmes — a construction-based and a defence-based acquisition.",
+      "Identity lead across two M&A integrations for a rail business operating within UK critical national infrastructure — a construction acquisition and a defence acquisition.",
     highlights: [
       "Okta SME for the global rollout across multiple regions and time zones",
-      "Used Okta Identity Governance (OIG) to onboard apps without native cloud auth",
-      "Reduced licensing cost and risk by consolidating duplicate tooling across the acquired estate",
+      "Owned the assessment and approval gate for acquired applications — integrate, compensate, or retire",
+      "Drove application rationalisation across the merged estate, eliminating duplicate tooling and licence cost",
     ],
     stack: ["Okta", "Okta Identity Governance (OIG)", "SSO", "M&A Integration", "Vendor Mgmt"],
-    ribbons: ["M&A", "Okta SME", "Defence-adjacent"],
+    ribbons: ["M&A", "Okta SME", "Critical national infrastructure"],
     logo: "/logos/hitachi-rail.svg",
     projects: [
       {
-        title: "Project 1 — Construction acquisition",
+        title: "M&A assessment & approval gate",
         bullets: [
-          "Served as the Okta SME, leading the global rollout across multiple regions and time zones",
-          "Liaised between internal business owners, vendors, and cybersecurity teams to approve apps for integration",
-          "Built, configured and integrated approved SaaS applications into Okta for secure, seamless user access",
-          "Authored global support documentation for 1st/2nd/3rd line service desks and acted as final escalation",
-          "Defined and managed Okta roles and permissions to tighten access control",
-          "Oversaw vendor management and ran technical reviews to ensure compliance & security",
+          "Owned the assessment and approval gate for acquired applications: ran cyber and risk assessment across SaaS and on-premise estates as part of due diligence",
+          "Determined what could be integrated, what required compensating control, and what should be retired",
+          "Managed vendor engagement and technical review through to delivery against project timelines and security requirements",
         ],
       },
       {
-        title: "Project 2 — Defence acquisition",
+        title: "Okta rollout & governance",
         bullets: [
-          "Conducted cybersecurity and risk assessments for on-prem and SaaS apps during M&A due diligence",
-          "Used Okta Identity Governance (OIG) to integrate apps without native cloud authentication, keeping visibility across systems",
-          "Migrated, consolidated and rationalised apps with the project team — preventing duplication and reducing licensing cost",
-          "Supported onboarding of greenfield application instances under Hitachi's security/access policies",
-          "Managed vendor engagement end-to-end against project timelines and security requirements",
+          "Okta subject matter expert for the global rollout, spanning multiple regions and time zones",
+          "Used Okta Identity Governance to bring applications lacking native cloud authentication under access control and visibility",
+          "Defined and managed the Okta role and permission model",
+          "Authored global support documentation across 1st, 2nd and 3rd line while acting as final escalation point",
+        ],
+      },
+      {
+        title: "Rationalisation",
+        bullets: [
+          "Drove application rationalisation across the merged estate, eliminating duplicate tooling and the associated licence cost",
         ],
       },
     ],
@@ -241,17 +296,17 @@ export const clients: Client[] = [
   {
     slug: "babbel",
     company: "Babbel",
-    role: "Cybersecurity Consultant",
+    role: "Cybersecurity Consultant — Identity and Endpoint (Contract)",
     start: "Jul 2024",
     end: "Jun 2025",
-    location: "Berlin (Remote, UK)",
+    location: "Berlin, DE (Remote, UK)",
     sector: "EdTech",
     headline:
-      "Hardened Babbel's security posture across IAM, endpoint, SIEM, and device management — including the Okta Classic → OIE upgrade.",
+      "Led the Okta Classic → Identity Engine migration and built the device-trust layer beneath it, alongside the endpoint and SIEM programme.",
     highlights: [
-      "Upgraded Okta from Classic to OIE, improving access control and user flows",
-      "Deployed CrowdStrike EDR across macOS + Windows via multiple MDMs",
-      "Onboarded SIEM integrations for Okta, CrowdStrike, Google Workspace, and Slack",
+      "Migrated the Okta estate to Identity Engine to unlock risk-based authentication policy",
+      "Built device trust: dynamic SCEP certificate policy via Jamf feeding Okta Adaptive MFA across macOS and Windows",
+      "Extended group-based access control into GCP by synchronising Workspace groups and fronting membership with Okta access request",
     ],
     stack: [
       "Okta (Classic → OIE)",
@@ -267,12 +322,13 @@ export const clients: Client[] = [
     logo: "/logos/babbel.svg",
     projects: [
       {
-        title: "Identity modernisation",
+        title: "Identity modernisation & device trust",
         bullets: [
-          "Upgraded Okta from Classic to OIE, improving access control and user flows",
-          "Introduced an RBAC standard company-wide via Okta Lifecycle Management",
-          "Managed enterprise app integrations with Okta and introduced a streamlined onboarding pipeline",
-          "Deployed device management via MDM + SCEP certificates and Okta Adaptive MFA on Mac and Windows",
+          "Led the Okta Classic to Identity Engine migration, specifically to unlock risk-based authentication policy",
+          "Established an RBAC standard across the company using Okta Lifecycle Management",
+          "Built the device trust layer: dynamic SCEP certificate policy via Jamf feeding Okta Adaptive MFA across macOS and Windows",
+          "Introduced a repeatable pipeline for enterprise application integration into Okta, reducing onboarding effort and inconsistency",
+          "Extended group-based access control into Google Cloud Platform by synchronising Google Workspace groups into GCP and fronting membership with Okta access request",
         ],
       },
       {
@@ -286,9 +342,8 @@ export const clients: Client[] = [
       {
         title: "Security operations",
         bullets: [
-          "Onboarded full SIEM integrations across Okta, CrowdStrike, Google Workspace, and Slack",
-          "Conducted data analysis on key security tools to uncover gaps and optimise configurations",
-          "Produced GAP analysis reports to define delivery roadmaps for multiple projects",
+          "Produced gap analyses across the security tooling estate that set delivery sequencing for the identity and endpoint programme",
+          "Onboarded SIEM integrations across Okta, CrowdStrike, Google Workspace and Slack",
         ],
       },
     ],
@@ -297,43 +352,49 @@ export const clients: Client[] = [
   {
     slug: "ki-insurance",
     company: "Ki Insurance",
-    role: "IAM Engineer",
+    role: "IAM Engineer — Identity Separation Programme (Contract)",
     start: "Jun 2024",
     end: "Feb 2025",
     location: "London, UK",
     sector: "FinTech",
     headline:
-      "Led modern SSO adoption and supported the separation of identity infrastructure during a corporate restructure.",
+      "Identity workstream lead through a corporate separation in the Lloyd's of London insurance market — delivering a standalone Microsoft Entra ID environment without service interruption.",
     highlights: [
-      "Migrated app integrations onto Microsoft Entra for a single, secure auth surface",
-      "Stood up automated provisioning via SailPoint + Entra, cutting manual access work",
-      "Reduced authentication-related support tickets through proactive IAM improvements",
+      "Delivered the standalone Entra ID environment for the separated business, without service interruption",
+      "Designed the Conditional Access baseline, access package model and PIM configuration for the new tenant",
+      "Reported weekly to the CISO on identity posture, in-flight risk and forward roadmap",
     ],
-    stack: ["Microsoft Entra", "SailPoint", "Windows Defender", "SSO", "SCIM"],
-    ribbons: ["Corporate restructure"],
+    stack: [
+      "Microsoft Entra ID",
+      "Entra ID Governance",
+      "Conditional Access",
+      "Entra PIM",
+      "SailPoint IdentityNow",
+      "Access packages",
+    ],
+    ribbons: ["Lloyd's of London", "Tenant separation"],
     logo: "/logos/ki-insurance.svg",
     projects: [
       {
-        title: "Identity modernisation",
+        title: "Tenant separation",
         bullets: [
-          "Led IAM projects adopting modern SSO, ensuring seamless authentication and minimal downtime",
-          "Managed enterprise application integrations with Microsoft Entra",
-          "Orchestrated onboarding of critical applications into Entra, aligning with security policies",
-          "Supported the separation of identity infrastructure during corporate restructuring",
+          "Delivered the identity workstream of a corporate separation, moving users and business-critical applications into a standalone Microsoft Entra ID environment without service interruption",
+          "Migrated and onboarded business-critical applications between Entra tenants, working with application owners to hold the security baseline through the move",
         ],
       },
       {
-        title: "Automation & governance",
+        title: "Governance & privileged access",
         bullets: [
-          "Developed automated provisioning via SailPoint and Entra to reduce manual access management",
-          "Reduced authentication-related support tickets through proactive IAM improvements",
-          "Collaborated cross-functionally and with vendors to integrate third-party apps without compromising security",
+          "Designed and implemented Conditional Access policy for the new tenant",
+          "Used Entra ID Governance access packages and PIM to bring privileged and application access under request and review",
+          "Built automated provisioning through SailPoint IdentityNow and Entra, reducing manual access administration and cutting authentication-related support volume",
         ],
       },
       {
-        title: "Endpoint",
+        title: "Stakeholder & endpoint",
         bullets: [
-          "Supported management of Windows Defender across multiple endpoints and operating systems",
+          "Reported weekly to the CISO on identity posture, in-flight risk and forward roadmap",
+          "Supported Microsoft Defender management across a mixed endpoint and operating system estate",
         ],
       },
     ],
@@ -348,7 +409,7 @@ export const clients: Client[] = [
     location: "London, UK",
     sector: "Healthcare",
     headline:
-      "Built SOC 2 Type II and FedRAMP-aligned controls across IAM, device, and incident-response programmes.",
+      "Assessed and remediated the identity and device control environment against two external assurance frameworks concurrently — SOC 2 Type II and FedRAMP.",
     highlights: [
       "Owned SOC 2 Type II policy authoring, control implementation, and audit prep",
       "Implemented FedRAMP baseline controls and continuous monitoring",
@@ -388,7 +449,7 @@ export const clients: Client[] = [
   {
     slug: "depop",
     company: "Depop",
-    role: "Senior Systems Administrator",
+    role: "Senior Systems Administrator — Identity & Access (Okta SME)",
     start: "Aug 2022",
     end: "Nov 2023",
     location: "London, UK",
@@ -449,7 +510,7 @@ export const clients: Client[] = [
   {
     slug: "convatec",
     company: "Convatec",
-    role: "EUC Engineer — Okta SME",
+    role: "EUC Engineer — Okta Subject Matter Expert",
     start: "Feb 2022",
     end: "Aug 2022",
     location: "London, UK",

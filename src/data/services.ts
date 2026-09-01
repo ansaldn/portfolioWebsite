@@ -24,6 +24,63 @@ export interface Service {
 
 export const services: Service[] = [
   {
+    slug: "iga-architecture",
+    title: "IGA programme architecture",
+    tagline:
+      "Design the identity governance capability — then deliver it, not hand over a slide deck.",
+    description:
+      "Governance architecture for identity estates that have outgrown ad-hoc access management. That means the authoritative-source model (typically HRIS to IdP, with the precedence and correlation logic that stops duplicate identities at go-live), the access model itself — roles, access profiles, entitlement structure and request catalogue — and the certification strategy that makes it auditable. Delivered on SailPoint Identity Security Cloud, IdentityNow, Okta Identity Governance and Entra ID Governance, including federated estates where each brand runs its own tenant against a central hub. The design work and the connector engineering are done by the same person, so the roadmap is one that can actually be built.",
+    deliverables: [
+      "Current-state governance assessment and target-state architecture",
+      "Authoritative-source design (Workday / HRIS → IdP) with precedence + correlation logic",
+      "Access model: roles, access profiles, entitlements, request catalogue, segments",
+      "Risk-tiered access certification strategy and campaign design",
+      "Joiner–mover–leaver and deprovisioning automation",
+      "Detection for access granted outside governance",
+      "Architectural decision records for the calls that matter",
+    ],
+    stack: [
+      "SailPoint Identity Security Cloud",
+      "SailPoint IdentityNow",
+      "Okta Identity Governance",
+      "Entra ID Governance",
+      "Workday",
+      "SCIM 2.0",
+    ],
+    proof: ["confidential-iga", "epic-games"],
+    iconPath:
+      "M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4zm-1 13l5-5-1.4-1.4L11 12.2 8.4 9.6 7 11l4 4z",
+  },
+
+  {
+    slug: "privileged-access",
+    title: "Privileged access",
+    tagline:
+      "Remove standing privilege without stopping delivery.",
+    description:
+      "Standing local admin and permanent elevated roles are the access nobody certifies and everybody keeps. The work replaces them with time-bound, requestable and auditable elevation — endpoint privilege elevation for engineers (Jamf-mediated, fronted by IGA request and approval), vaulted privileged credentials pulled into governed workflow via HashiCorp Vault, and elevated application roles through Okta Privileged Access or Entra PIM. Includes the break-glass design and privileged account onboarding that auditors ask about, plus a distinct correlation model so privileged accounts are governed separately from their owners' primary identities.",
+    deliverables: [
+      "On-demand, time-bound endpoint privilege elevation (macOS / Windows)",
+      "HashiCorp Vault integrated into IGA access request",
+      "Okta Privileged Access / Entra PIM for elevated application roles",
+      "Break-glass procedures, documented and tested",
+      "Privileged account onboarding into vaulted management",
+      "Correlation model separating privileged accounts from primary identities",
+    ],
+    stack: [
+      "HashiCorp Vault",
+      "Okta Privileged Access",
+      "Entra PIM",
+      "Jamf",
+      "SailPoint",
+      "RBAC",
+    ],
+    proof: ["epic-games", "ki-insurance"],
+    iconPath:
+      "M12 4a4 4 0 014 4v2h1a2 2 0 012 2v8a2 2 0 01-2 2H7a2 2 0 01-2-2v-8a2 2 0 012-2h1V8a4 4 0 014-4zm0 2a2 2 0 00-2 2v2h4V8a2 2 0 00-2-2zm0 8a2 2 0 100 4 2 2 0 000-4z",
+  },
+
+  {
     slug: "greenfield-iam",
     title: "Greenfield IAM implementation",
     tagline:
@@ -81,7 +138,7 @@ export const services: Service[] = [
       "Stakeholder reporting that lands with risk, compliance and finance",
     ],
     stack: ["SailPoint IdentityNow", "Okta Identity Governance", "Microsoft Entra", "PAM", "Access certification", "RBAC"],
-    proof: ["epic-games", "convatec", "depop", "lifebit"],
+    proof: ["confidential-iga", "epic-games", "convatec", "depop"],
     iconPath:
       "M12 2a10 10 0 100 20 10 10 0 000-20zm0 4a6 6 0 110 12 6 6 0 010-12zm0 3a3 3 0 100 6 3 3 0 000-6z",
   },

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import HeroSection from "../components/HeroSection";
 import CredentialsCarousel from "../components/CredentialsCarousel";
 import IndustryShowcase from "../components/IndustryShowcase";
+import ProgrammeStrip from "../components/ProgrammeStrip";
 import SkillsStrip from "../components/SkillsStrip";
 import { education } from "../data/credentials";
 import "./HomePage.css";
@@ -33,24 +34,40 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* 2. What I do — capabilities */}
-      <section className="section" id="skills">
+      {/* 2. Flagship architecture work */}
+      <section className="section" id="programmes">
+        <div className="container-narrow">
+          <div className="section-heading">
+            <span className="eyebrow">SELECTED PROGRAMME DELIVERY</span>
+            <h2>Architecture, and the delivery behind it</h2>
+            <p>
+              Four programmes that show the shape of the work — the problem,
+              the design decision, and the judgement applied. Written at the
+              level a CISO or Head of Security actually needs.
+            </p>
+          </div>
+          <ProgrammeStrip />
+        </div>
+      </section>
+
+      {/* 3. What I do — capabilities */}
+      <section className="section section--alt" id="skills">
         <div className="container-narrow">
           <div className="section-heading">
             <span className="eyebrow">CAPABILITIES</span>
             <h2>What I bring to the engagement</h2>
             <p>
-              What commercial and government clients hire me for — identity,
-              compliance, M&amp;A and endpoint security — and the tools I deliver
-              them with.
+              What commercial and government clients hire me for — identity
+              governance, access management, privileged access and regulated
+              delivery — and the platforms I build them on.
             </p>
           </div>
           <SkillsStrip />
         </div>
       </section>
 
-      {/* 3. Credentials that back it up */}
-      <section className="section section--alt" id="credentials">
+      {/* 4. Credentials that back it up */}
+      <section className="section" id="credentials">
         <div className="container-narrow">
           <div className="section-heading">
             <span className="eyebrow">CREDENTIALS</span>
@@ -82,15 +99,18 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* 4. Conversion */}
+      {/* 5. Conversion */}
       <section className="section" id="contact">
         <div className="container-narrow home__cta-band surface-card">
           <div>
-            <h2 className="home__cta-title">Need an IAM specialist for your next contract?</h2>
+            <h2 className="home__cta-title">
+              Building or fixing an identity capability?
+            </h2>
             <p className="home__cta-text">
-              I'm open to new commercial and government engagements — IAM
-              modernisation, M&amp;A integration, SOC 2 / FedRAMP programmes,
-              and Okta/Entra deployments.
+              I'm open to Head of IAM and identity architecture roles, and to
+              commercial and government engagements — IGA programmes,
+              privileged access, identity modernisation, M&amp;A integration
+              and regulated delivery.
             </p>
           </div>
           <div className="home__cta-actions">
