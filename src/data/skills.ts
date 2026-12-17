@@ -71,7 +71,7 @@ export const valueProps = [
   {
     headline: "Architect who builds",
     detail:
-      "I design the governance capability and then deliver it — from capability assessment and target-state design through to connector engineering, certification design and lifecycle automation. The roadmaps I write are ones I know can be delivered, because I've built them.",
+      "I design the governance capability and then deliver it, from capability assessment and target-state design through to connector engineering, certification design and lifecycle automation. The roadmaps I write are ones I know can be delivered, because I've built them.",
   },
   {
     headline: "Governance at scale",
@@ -81,7 +81,7 @@ export const valueProps = [
   {
     headline: "Regulated environments",
     detail:
-      "Delivery inside SOX ITGC, SOC 2 Type II and FedRAMP scope — UK critical national infrastructure, the Lloyd's of London insurance market, US federally accredited health data and NYSE-listed gaming, including gambling-commission regulatory scope across jurisdictions.",
+      "Delivery inside SOX ITGC, SOC 2 Type II and FedRAMP scope: UK critical national infrastructure, the Lloyd's of London insurance market, US federally accredited health data and NYSE-listed gaming, including gambling-commission regulatory scope across jurisdictions.",
   },
   {
     headline: "Privileged access",

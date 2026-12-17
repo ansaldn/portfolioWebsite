@@ -2,7 +2,8 @@ import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { services } from "../data/services";
 import { validateWorkEmail } from "../lib/email";
-import "./ContactPage.css";
+import { Link } from "react-router-dom";
+import { LINKEDIN_URL } from "../data/site";
 
 // -----------------------------------------------------------------------------
 // Form options
@@ -171,7 +172,7 @@ const ContactPage = () => {
     if (!FORMSPREE_ENDPOINT) {
       setStatus("error");
       setErrorMsg(
-        "This form isn't connected yet. Please reach me on LinkedIn in the meantime.",
+        "This form can't send messages at the moment. Please message me on LinkedIn instead.",
       );
       return;
     }
@@ -197,303 +198,270 @@ const ContactPage = () => {
       setErrorMsg(
         err instanceof Error
           ? err.message
-          : "Something went wrong. Please email me directly using the link below."
+          : "Something went wrong. Please try again, or message me on LinkedIn."
       );
     }
   };
 
   if (status === "success") {
     return (
-      <main className="contact-page">
-        <section className="contact-success container-narrow">
-          <div className="surface-card contact-success__card">
-            <svg
-              viewBox="0 0 64 64"
-              width="56"
-              height="56"
-              aria-hidden="true"
-              className="contact-success__icon"
-            >
-              <circle cx="32" cy="32" r="28" fill="none" stroke="var(--accent-green)" strokeWidth="3" />
-              <path
-                d="M20 33l8 8 16-18"
-                fill="none"
-                stroke="var(--accent-green)"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <h1>Brief received.</h1>
-            <p className="contact-success__text">
-              Thanks {form.name || "for getting in touch"}. I'll review what
-              you've shared and come back to you at <code>{form.email}</code>{" "}
-              within two working days — usually faster.
-            </p>
-            <p className="contact-success__text">
-              If it's urgent, you can also message me on{" "}
-              <a
-                href="https://linkedin.com/in/davidansa"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-              </a>
-              .
-            </p>
-          </div>
-        </section>
-      </main>
+      <section className="wrap done" aria-labelledby="done-heading">
+        <h1 id="done-heading" tabIndex={-1} ref={(el) => el?.focus()}>
+          Brief received
+        </h1>
+        <p className="lede">
+          Thanks{form.name ? `, ${form.name.split(" ")[0]}` : ""}. I'll read
+          what you've sent and reply to <strong>{form.email}</strong> within
+          two working days, usually sooner.
+        </p>
+        <p>
+          If it's urgent, you can also{" "}
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+            message me on LinkedIn<span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
+      </section>
     );
   }
 
   return (
-    <main className="contact-page">
-      <header className="contact-header container-narrow">
-        <span className="eyebrow">CONTACT · PRE-BOARDING BRIEF</span>
-        <h1 className="contact-title">
-          Tell me about the engagement
-        </h1>
-        <p className="contact-lede">
-          About 90 seconds. Everything you share is treated as
-          commercial-in-confidence — I'll sign your NDA before any sensitive
-          material changes hands. Required fields are marked with{" "}
-          <span className="contact-required-marker">*</span>.
-        </p>
+    <>
+      <header className="page-head">
+        <div className="wrap">
+          <h1>Tell me about the work</h1>
+          <p className="lede">
+            A couple of minutes. Everything you share is treated as commercial
+            in confidence, and I'm happy to sign your NDA before anything
+            sensitive changes hands. Fields marked <span className="req" aria-hidden="true">*</span>
+            <span className="visually-hidden">with an asterisk</span> are required.
+          </p>
+          <p className="muted">
+            Only after pricing? <Link to="/pricing">Request the pricing guide</Link>.
+          </p>
+        </div>
       </header>
 
-      <form className="contact-form container-narrow" onSubmit={onSubmit} noValidate>
-        {/* honeypot — hidden from humans, catches bots that fill every field */}
-        <div className="contact-honeypot" aria-hidden="true">
-          <label>
-            Website
-            <input
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              value={form.website}
-              onChange={(e) => update("website", e.target.value)}
-            />
-          </label>
-        </div>
-
-        <fieldset className="contact-fieldset surface-card">
-          <legend className="contact-legend">About you</legend>
-
-          <div className="contact-row">
-            <label className="contact-field">
-              <span className="contact-label">
-                Full name <span className="contact-required-marker">*</span>
-              </span>
+      <div className="wrap" style={{ paddingBottom: "4rem" }}>
+        <form className="form" onSubmit={onSubmit} noValidate aria-describedby={status === "error" ? "form-error" : undefined}>
+          <div className="honeypot" aria-hidden="true">
+            <label>
+              Website
               <input
                 type="text"
-                required
-                value={form.name}
-                onChange={(e) => update("name", e.target.value)}
-                autoComplete="name"
-              />
-            </label>
-
-            <label className="contact-field">
-              <span className="contact-label">
-                Work email <span className="contact-required-marker">*</span>
-              </span>
-              <input
-                type="email"
-                required
-                value={form.email}
-                onChange={(e) => update("email", e.target.value)}
-                autoComplete="email"
-                placeholder="you@company.com"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form.website}
+                onChange={(e) => update("website", e.target.value)}
               />
             </label>
           </div>
 
-          <div className="contact-row">
-            <label className="contact-field">
-              <span className="contact-label">
-                Company <span className="contact-required-marker">*</span>
-              </span>
-              <input
-                type="text"
-                required
-                value={form.company}
-                onChange={(e) => update("company", e.target.value)}
-                autoComplete="organization"
-              />
-            </label>
-
-            <label className="contact-field">
-              <span className="contact-label">Company size</span>
+          <fieldset>
+            <legend>About you</legend>
+            <div className="row">
+              <label className="field">
+                <span className="field__label">
+                  Full name <span className="req" aria-hidden="true">*</span>
+                </span>
+                <input
+                  type="text"
+                  required
+                  aria-required="true"
+                  value={form.name}
+                  onChange={(e) => update("name", e.target.value)}
+                  autoComplete="name"
+                />
+              </label>
+              <label className="field">
+                <span className="field__label">
+                  Work email <span className="req" aria-hidden="true">*</span>
+                </span>
+                <input
+                  type="email"
+                  required
+                  aria-required="true"
+                  value={form.email}
+                  onChange={(e) => update("email", e.target.value)}
+                  autoComplete="email"
+                />
+              </label>
+            </div>
+            <div className="row">
+              <label className="field">
+                <span className="field__label">
+                  Company <span className="req" aria-hidden="true">*</span>
+                </span>
+                <input
+                  type="text"
+                  required
+                  aria-required="true"
+                  value={form.company}
+                  onChange={(e) => update("company", e.target.value)}
+                  autoComplete="organization"
+                />
+              </label>
+              <label className="field">
+                <span className="field__label">Company size</span>
+                <select
+                  value={form.companySize}
+                  onChange={(e) => update("companySize", e.target.value)}
+                >
+                  <option value="">Choose…</option>
+                  {companySizes.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <label className="field">
+              <span className="field__label">Industry</span>
               <select
-                value={form.companySize}
-                onChange={(e) => update("companySize", e.target.value)}
+                value={form.industry}
+                onChange={(e) => update("industry", e.target.value)}
               >
                 <option value="">Choose…</option>
-                {companySizes.map((s) => (
+                {industries.map((s) => (
                   <option key={s} value={s}>{s}</option>
                 ))}
               </select>
             </label>
-          </div>
+          </fieldset>
 
-          <label className="contact-field">
-            <span className="contact-label">Industry</span>
-            <select
-              value={form.industry}
-              onChange={(e) => update("industry", e.target.value)}
-            >
-              <option value="">Choose…</option>
-              {industries.map((s) => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </select>
-          </label>
-        </fieldset>
+          <fieldset>
+            <legend>The work</legend>
+            <label className="field">
+              <span className="field__label">
+                Closest match <span className="req" aria-hidden="true">*</span>
+              </span>
+              <select
+                required
+                aria-required="true"
+                value={form.engagementType}
+                onChange={(e) => update("engagementType", e.target.value)}
+              >
+                <option value="">Choose the closest fit…</option>
+                {services.map((s) => (
+                  <option key={s.slug} value={s.slug}>{s.title}</option>
+                ))}
+                <option value="advisory">Advisory / not sure yet</option>
+              </select>
+            </label>
 
-        <fieldset className="contact-fieldset surface-card">
-          <legend className="contact-legend">The engagement</legend>
+            <fieldset className="choices">
+              <legend>Current identity stack</legend>
+              <span className="field__hint">Tick everything you use today.</span>
+              <div className="choices__grid">
+                {identityStackOptions.map((opt) => (
+                  <label key={opt} className="check">
+                    <input
+                      type="checkbox"
+                      checked={form.identityStack.includes(opt)}
+                      onChange={() => toggleInArray("identityStack", opt)}
+                    />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
-          <label className="contact-field">
-            <span className="contact-label">
-              Closest match <span className="contact-required-marker">*</span>
-            </span>
-            <select
+            <fieldset className="choices">
+              <legend>Compliance scope</legend>
+              <span className="field__hint">Whatever applies, current or in progress.</span>
+              <div className="choices__grid">
+                {complianceOptions.map((opt) => (
+                  <label key={opt} className="check">
+                    <input
+                      type="checkbox"
+                      checked={form.compliance.includes(opt)}
+                      onChange={() => toggleInArray("compliance", opt)}
+                    />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="choices">
+              <legend>Timeline</legend>
+              <div className="choices__grid">
+                {timelines.map((t) => (
+                  <label key={t.value} className="check">
+                    <input
+                      type="radio"
+                      name="timeline"
+                      value={t.value}
+                      checked={form.timeline === t.value}
+                      onChange={() => update("timeline", t.value)}
+                    />
+                    <span>{t.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <label className="field">
+              <span className="field__label">
+                What are you trying to achieve? <span className="req" aria-hidden="true">*</span>
+              </span>
+              <span className="field__hint" id="desc-hint">
+                Current pain, target state and any deadlines. The more concrete,
+                the more useful my first reply.
+              </span>
+              <textarea
+                required
+                aria-required="true"
+                aria-describedby="desc-hint"
+                rows={6}
+                value={form.description}
+                onChange={(e) => update("description", e.target.value)}
+              />
+            </label>
+          </fieldset>
+
+          <label className="check" style={{ marginBottom: "1.25rem" }}>
+            <input
+              type="checkbox"
               required
-              value={form.engagementType}
-              onChange={(e) => update("engagementType", e.target.value)}
-            >
-              <option value="">Choose the closest fit…</option>
-              {services.map((s) => (
-                <option key={s.slug} value={s.slug}>{s.title}</option>
-              ))}
-              <option value="advisory">Advisory / not sure yet</option>
-            </select>
-          </label>
-
-          <div className="contact-field">
-            <span className="contact-label">Current identity stack</span>
-            <span className="contact-hint">Tick everything you currently use.</span>
-            <div className="contact-checks">
-              {identityStackOptions.map((opt) => (
-                <label key={opt} className="contact-check">
-                  <input
-                    type="checkbox"
-                    checked={form.identityStack.includes(opt)}
-                    onChange={() => toggleInArray("identityStack", opt)}
-                  />
-                  <span>{opt}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <div className="contact-field">
-            <span className="contact-label">Compliance scope</span>
-            <span className="contact-hint">Whatever applies — current or in-flight.</span>
-            <div className="contact-checks">
-              {complianceOptions.map((opt) => (
-                <label key={opt} className="contact-check">
-                  <input
-                    type="checkbox"
-                    checked={form.compliance.includes(opt)}
-                    onChange={() => toggleInArray("compliance", opt)}
-                  />
-                  <span>{opt}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <div className="contact-field">
-            <span className="contact-label">Timeline</span>
-            <div className="contact-radios">
-              {timelines.map((t) => (
-                <label key={t.value} className="contact-radio">
-                  <input
-                    type="radio"
-                    name="timeline"
-                    value={t.value}
-                    checked={form.timeline === t.value}
-                    onChange={() => update("timeline", t.value)}
-                  />
-                  <span>{t.label}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <label className="contact-field">
-            <span className="contact-label">
-              Project description{" "}
-              <span className="contact-required-marker">*</span>
-            </span>
-            <span className="contact-hint">
-              What are you trying to achieve? What's blocking you today?
-              The more concrete you can be (current pain, target state, deadlines),
-              the more useful my first reply will be.
-            </span>
-            <textarea
-              required
-              rows={6}
-              value={form.description}
-              onChange={(e) => update("description", e.target.value)}
-              placeholder="Example: We're rolling out Okta across 1,200 staff after acquiring two smaller companies. Need help with M&A IAM integration and an SOC 2 Type II audit in Q3."
+              aria-required="true"
+              checked={form.consent}
+              onChange={(e) => update("consent", e.target.checked)}
             />
+            <span>
+              I'm happy for David to reply to me at this address. My details
+              are only used to scope this work and aren't added to any
+              mailing list.
+            </span>
           </label>
-        </fieldset>
 
-        <label className="contact-consent">
-          <input
-            type="checkbox"
-            required
-            checked={form.consent}
-            onChange={(e) => update("consent", e.target.checked)}
-          />
-          <span>
-            I'm happy for David to reply to me at the address above. I understand
-            no marketing list is being created, and this information will only
-            be used to scope this engagement.
-          </span>
-        </label>
+          {status === "error" && (
+            <div className="notice notice--error" role="alert" id="form-error">
+              {errorMsg}
+            </div>
+          )}
 
-        {status === "error" && (
-          <div className="contact-error" role="alert">
-            {errorMsg}
+          {import.meta.env.DEV && !FORMSPREE_ENDPOINT && (
+            <p className="notice">
+              Dev note: <code>VITE_FORMSPREE_ENDPOINT</code> isn't set, so this
+              form can't send.
+            </p>
+          )}
+
+          <div className="form-footer">
+            <button type="submit" className="btn" disabled={status === "submitting"}>
+              {status === "submitting" ? "Sending…" : "Send brief"}
+            </button>
+            <span className="muted">
+              Or{" "}
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                message me on LinkedIn<span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </span>
           </div>
-        )}
-
-        {!FORMSPREE_ENDPOINT && (
-          <p className="contact-fallback-note">
-            Note: this form isn't connected yet (Formspree endpoint not
-            configured), so it can't send. Set{" "}
-            <code>VITE_FORMSPREE_ENDPOINT</code> in <code>.env</code> to enable
-            submissions.
-          </p>
-        )}
-
-        <div className="contact-submit-row">
-          <button
-            type="submit"
-            className="btn btn-primary btn-lg"
-            disabled={status === "submitting"}
-          >
-            {status === "submitting" ? "Sending…" : "Send pre-boarding brief"}
-          </button>
-          <span className="contact-submit-aside">
-            Or{" "}
-            <a
-              href="https://linkedin.com/in/davidansa"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              message me on LinkedIn
-            </a>
-          </span>
-        </div>
-      </form>
-    </main>
+        </form>
+      </div>
+    </>
   );
 };
 

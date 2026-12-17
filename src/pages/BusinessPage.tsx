@@ -1,162 +1,111 @@
 import { Link } from "react-router-dom";
-import {
-  engagementModels,
-  assurances,
-  workingTerms,
-} from "../data/business";
-import "./BusinessPage.css";
+import { engagementModels, assurances, workingTerms } from "../data/business";
+import { LINKEDIN_URL } from "../data/site";
 
-const BusinessPage = () => {
-  return (
-    <main className="business-page">
-      {/* Hero */}
-      <header className="business-hero">
-        <div className="container-narrow">
-          <span className="eyebrow">FOR BUSINESS · B2B ENGAGEMENTS</span>
-          <h1 className="business-hero__title">
-            Engage as a business,{" "}
-            <span className="business-hero__title-accent">on your terms.</span>
-          </h1>
-          <p className="business-hero__lede">
-            David Ansa works with companies as a registered supplier — not only
-            as an individual contractor. Whether procurement runs through a
-            day-rate contract, a fixed-price statement of work, a retained
-            advisory arrangement, or an existing approved-supplier list, the
-            engagement fits how the business already buys. The aim is to make
-            working together straightforward for procurement, finance and
-            security teams alike.
+const BusinessPage = () => (
+  <>
+    <header className="page-head">
+      <div className="wrap">
+        <h1>Working together</h1>
+        <p className="lede">
+          I work with companies through my own UK limited company, so
+          engagements fit however your business already buys: a day-rate
+          contract, a fixed-scope statement of work, a retained advisory
+          arrangement, or through a supplier you already use.
+        </p>
+        <div className="actions">
+          <Link to="/pricing" className="btn">
+            Get the pricing guide
+          </Link>
+          <Link to="/engage" className="btn btn--ghost">
+            Book a call
+          </Link>
+        </div>
+      </div>
+    </header>
+
+    <section className="section" aria-labelledby="models-heading">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="models-heading">Ways to contract</h2>
+          <p>
+            The same senior delivery in each case. Pricing depends on scope
+            and length, so it isn't listed here:{" "}
+            <Link to="/pricing">request the pricing guide</Link> and it will
+            be emailed to you.
           </p>
-          <div className="business-hero__cta">
-            <Link to="/engage" className="btn btn-primary btn-lg">
-              Start an engagement
-            </Link>
-            <Link to="/services" className="btn btn-outline-primary btn-lg">
-              Explore the services
-            </Link>
-          </div>
         </div>
-      </header>
-
-      {/* Engagement models */}
-      <section className="section section--alt" id="models">
-        <div className="container-narrow">
-          <div className="section-heading">
-            <span className="eyebrow">WAYS TO CONTRACT</span>
-            <h2>Four ways to engage</h2>
-            <p>
-              Same senior delivery either way — the structure flexes around how
-              the organisation prefers to engage suppliers. Figures below are
-              indicative guide prices; final commercials depend on scope and
-              length.
-            </p>
-          </div>
-
-          <div className="business-models">
-            {engagementModels.map((m) => (
-              <article key={m.slug} className="business-model surface-card">
-                <div className="business-model__head">
-                  <div className="business-model__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="26" height="26">
-                      <path d={m.iconPath} fill="currentColor" />
-                    </svg>
-                  </div>
-                  <span className="business-model__price">{m.price}</span>
-                </div>
-                <h3 className="business-model__title">{m.title}</h3>
-                <p className="business-model__summary">{m.summary}</p>
-                <div className="business-model__best">
-                  <span className="business-model__best-label">Best for</span>
-                  <span>{m.bestFor}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Assurances */}
-      <section className="section" id="assurances">
-        <div className="container-narrow">
-          <div className="section-heading">
-            <span className="eyebrow">PROCUREMENT-READY</span>
-            <h2>The boxes your buying team needs ticked</h2>
-            <p>
-              The practical things that make signing off an external supplier
-              straightforward — handled up front, not after the fact.
-            </p>
-          </div>
-
-          <div className="business-assurances">
-            {assurances.map((a) => (
-              <div key={a.label} className="business-assurance">
-                <div className="business-assurance__check" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                    <path
-                      d="M5 13l4 4L19 7"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <div className="business-assurance__label">{a.label}</div>
-                  <p className="business-assurance__detail">{a.detail}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Working terms + CTA */}
-      <section className="section section--alt" id="terms">
-        <div className="container-narrow business-terms-wrap">
-          <div className="business-terms surface-card">
-            <h2 className="business-terms__title">At a glance</h2>
-            <dl className="business-terms__grid">
-              {workingTerms.map((t) => (
-                <div key={t.label} className="business-terms__row">
-                  <dt>{t.label}</dt>
-                  <dd>{t.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="business-cta surface-card">
-            <h2 className="business-cta__title">
-              Ready to set something up?
-            </h2>
-            <p className="business-cta__text">
-              Share a little about the company and the problem, pass a quick
-              human check, and book a slot directly. The first call starts
-              already briefed.
-            </p>
-            <div className="business-cta__actions">
-              <Link to="/engage" className="btn btn-primary btn-lg">
-                Book a call
-              </Link>
-              <Link to="/contact" className="btn btn-outline-primary btn-lg">
-                Send a brief instead
-              </Link>
+        <div className="models">
+          {engagementModels.map((m) => (
+            <div key={m.slug}>
+              <h3>{m.title}</h3>
+              <p>{m.summary}</p>
+              <p className="muted">Best for: {m.bestFor}</p>
             </div>
-            <p className="business-cta__aside">
-              Prefer LinkedIn?{" "}
-              <a
-                href="https://linkedin.com/in/davidansa"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Connect there
-              </a>
-            </p>
-          </div>
+          ))}
         </div>
-      </section>
-    </main>
-  );
-};
+      </div>
+    </section>
+
+    <section className="section section--alt" aria-labelledby="assurance-heading">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="assurance-heading">What procurement usually asks</h2>
+        </div>
+        <div className="assurances">
+          {assurances.map((a) => (
+            <div key={a.label}>
+              <h3>{a.label}</h3>
+              <p>{a.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section className="section" aria-labelledby="terms-heading">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="terms-heading">At a glance</h2>
+        </div>
+        <dl className="terms">
+          {workingTerms.map((t) => (
+            <div key={t.label}>
+              <dt>{t.label}</dt>
+              <dd>{t.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section className="section section--alt" aria-labelledby="cta-heading">
+      <div className="wrap cta">
+        <div>
+          <h2 id="cta-heading">Ready to set something up?</h2>
+          <p>
+            Share a little about the company and the problem, pass a quick
+            human check and book a slot. The first call starts already briefed.
+          </p>
+          <p className="cta__aside">
+            Prefer LinkedIn?{" "}
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              Message me there<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            .
+          </p>
+        </div>
+        <div className="actions">
+          <Link to="/engage" className="btn">
+            Book a call
+          </Link>
+          <Link to="/contact" className="btn btn--ghost">
+            Send a brief instead
+          </Link>
+        </div>
+      </div>
+    </section>
+  </>
+);
 
 export default BusinessPage;

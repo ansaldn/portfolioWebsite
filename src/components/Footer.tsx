@@ -1,41 +1,40 @@
 import { Link } from "react-router-dom";
-import "./Footer.css";
+import { LINKEDIN_URL } from "../data/site";
 
-const Footer = () => {
-  const year = new Date().getFullYear();
-
-  return (
-    <footer className="site-footer">
-      <div className="container-narrow site-footer__inner">
-        <div className="site-footer__brand">
-          <div className="site-footer__name">David Ansa</div>
-          <div className="site-footer__role">
-            Head of IAM / Identity &amp; Access Management Architect · London, UK
-          </div>
-        </div>
-
-        <nav className="site-footer__nav" aria-label="Footer">
-          <Link to="/">Home</Link>
-          <Link to="/clients">Clients</Link>
-          <Link to="/services">Services</Link>
-          <Link to="/business">For business</Link>
-          <Link to="/engage">Book a call</Link>
-          <Link to="/contact">Contact</Link>
-          <a
-            href="https://linkedin.com/in/davidansa"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn ↗
-          </a>
-        </nav>
-
-        <div className="site-footer__legal">
-          © {year} David Ansa. All rights reserved.
-        </div>
+const Footer = () => (
+  <footer className="site-footer">
+    <div className="wrap site-footer__inner">
+      <div>
+        <div className="site-footer__name">David Ansa</div>
+        <p style={{ margin: 0 }}>
+          Identity &amp; access management architect, London.
+          <br />
+          Consulting and contract work. Also open to permanent Head of IAM roles.
+        </p>
       </div>
-    </footer>
-  );
-};
+
+      <nav aria-label="Footer">
+        <ul>
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/clients">Clients</Link></li>
+          <li><Link to="/services">Services</Link></li>
+          <li><Link to="/business">Working together</Link></li>
+          <li><Link to="/pricing">Pricing guide</Link></li>
+          <li><Link to="/engage">Book a call</Link></li>
+          <li><Link to="/contact">Contact</Link></li>
+          <li>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              LinkedIn<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <p className="site-footer__legal">
+        © {new Date().getFullYear()} David Ansa. All rights reserved.
+      </p>
+    </div>
+  </footer>
+);
 
 export default Footer;

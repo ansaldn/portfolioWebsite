@@ -1,6 +1,6 @@
-// Source: David Ansa CV (DavidAnsa_CV_Full.pdf).
-// Cards on the Clients page render from this list; the home page
-// carousel uses the same data with the summary fields only.
+// Full engagement history. The site deliberately keeps every engagement in
+// detail; the CV is tailored per application. Roles marked `earlier` (pre-IAM
+// IT support) render in a compact "Earlier roles" list on the Clients page.
 
 export type ClientSector =
   | "Gaming"
@@ -37,24 +37,25 @@ export interface Client {
   ribbons?: string[];
   /**
    * Optional path to a logo file in /public/logos/, e.g. "/logos/epic-games.svg".
-   * If absent, the UI falls back to a coloured monogram (e.g. "EG").
+   * If absent, the logo wall shows the company name as text instead.
    * See /public/logos/README.md for guidance on sourcing brand-safe SVGs.
    */
   logo?: string;
   /**
-   * Optional dark-theme logo variant, used only for monochrome marks that
-   * would be illegible in dark mode (e.g. an all-black wordmark). When set and
-   * the theme is dark, this is shown instead of `logo`. Full-colour logos
-   * don't need this — a single `logo` works in both themes.
+   * How the logo is flattened to one colour on the logo wall. "silhouette"
+   * (default) suits single-colour wordmarks; "grayscale" keeps internal
+   * detail for logos that are a filled shape with knocked-out text.
    */
-  logoDark?: string;
+  logoStyle?: "silhouette" | "grayscale";
+  /** Pre-IAM IT support roles, shown compactly under "Earlier roles". */
+  earlier?: boolean;
 }
 
 export const clients: Client[] = [
   {
     slug: "confidential-iga",
     company: "Confidential engagement",
-    role: "Identity Governance Architect — SailPoint ISC Programme (Contract)",
+    role: "Identity Governance Architect, SailPoint ISC Programme (Contract)",
     start: "Jun 2026",
     end: "Present",
     location: "London, UK",
@@ -81,20 +82,20 @@ export const clients: Client[] = [
         bullets: [
           "Own the governance architecture for a SailPoint Identity Security Cloud deployment spanning multiple brands, each running its own Okta tenant against a central hub",
           "Designing the Workday cutover to authoritative source, including identity profile precedence and correlation logic",
-          "Assessed the inherited role model and identified direct role-to-entitlement binding as material governance debt — it removes the abstraction layer certification and audit depend on at scale",
+          "Assessed the inherited role model and identified direct role-to-entitlement binding as material governance debt, because it removes the abstraction layer certification and audit depend on at scale",
         ],
       },
       {
         title: "Lifecycle & connector engineering",
         bullets: [
           "Built joiner–mover–leaver and deprovisioning automation, including a distinct correlation model for privileged administrative accounts on a separate source",
-          "Engineered SCIM 2.0 provisioning to a supplier platform and isolated a connector conformance defect through controlled testing — PUT rather than PATCH on group membership, caused by absent discovery endpoints — then evidenced it to both vendors and drove remediation",
+          "Engineered SCIM 2.0 provisioning to a supplier platform and isolated a connector conformance defect through controlled testing (PUT rather than PATCH on group membership, caused by absent discovery endpoints), then evidenced it to both vendors and drove remediation",
         ],
       },
       {
         title: "Detection & assurance",
         bullets: [
-          "Established detection for access granted outside governance using native change-detection triggers with alerting — which surfaced a third-party tool provisioning directly and bypassing the approval path",
+          "Established detection for access granted outside governance using native change-detection triggers with alerting, which surfaced a third-party tool provisioning directly and bypassing the approval path",
           "Delivering within SOX ITGC and gambling-commission regulatory scope across multiple jurisdictions",
         ],
       },
@@ -104,7 +105,7 @@ export const clients: Client[] = [
   {
     slug: "epic-games",
     company: "Epic Games",
-    role: "IAM Engineer — Identity Governance and Privileged Access (Contract)",
+    role: "IAM Engineer, Identity Governance and Privileged Access (Contract)",
     start: "Apr 2025",
     end: "Apr 2026",
     location: "USA (Remote, UK)",
@@ -112,9 +113,9 @@ export const clients: Client[] = [
     headline:
       "Governance and lifecycle automation across SailPoint IdentityNow and Okta for a global games business, including the developer privilege-elevation programme that removed standing local admin.",
     highlights: [
-      "Designed and built the IdentityNow access model end to end — roles, access profiles, entitlements, request catalogue and segments",
+      "Designed and built the IdentityNow access model end to end: roles, access profiles, entitlements, request catalogue and segments",
       "Led the developer endpoint privilege-elevation programme, replacing standing local admin with time-bound, auditable elevation",
-      "Ran risk-tiered access certification campaigns — audit-facing populations sustained 90%+ reviewer completion",
+      "Ran risk-tiered access certification campaigns; audit-facing populations sustained 90%+ reviewer completion",
     ],
     stack: [
       "SailPoint IdentityNow",
@@ -127,6 +128,7 @@ export const clients: Client[] = [
     ],
     ribbons: ["IGA", "Privileged Access"],
     logo: "/logos/epic-games.svg",
+    logoStyle: "grayscale",
     projects: [
       {
         title: "Identity governance",
@@ -139,7 +141,7 @@ export const clients: Client[] = [
       {
         title: "Privileged access",
         bullets: [
-          "Led the developer endpoint privilege-elevation programme — on-demand, time-bound local admin for macOS replacing permanent rights",
+          "Led the developer endpoint privilege-elevation programme: on-demand, time-bound local admin for macOS replacing permanent rights",
           "Configured Okta Privileged Access and Entra PIM for elevated application role requests",
           "Designed and documented break-glass procedures and onboarded privileged accounts into vaulted management",
         ],
@@ -164,7 +166,7 @@ export const clients: Client[] = [
     location: "Zurich, CH (Remote, UK)",
     sector: "Retail",
     headline:
-      "IAM, endpoint and governance delivery for On — including an Okta Adaptive MFA rollout and Okta Verify deployment across the macOS and Windows fleet.",
+      "IAM, endpoint and governance delivery for On, including an Okta Adaptive MFA rollout and Okta Verify deployment across the macOS and Windows fleet.",
     highlights: [
       "Rolled out Okta Adaptive MFA across the workforce",
       "Deployed Okta Verify to company devices on both macOS and Windows",
@@ -208,6 +210,7 @@ export const clients: Client[] = [
     stack: ["IAM", "SSO", "MFA", "SCIM", "Identity governance"],
     ribbons: ["IAM"],
     logo: "/logos/miro.svg",
+    logoStyle: "grayscale",
     projects: [
       {
         title: "Identity & access",
@@ -235,7 +238,6 @@ export const clients: Client[] = [
     ],
     stack: ["Auth0", "CIAM", "OIDC", "OAuth 2.0", "MFA", "Universal Login"],
     ribbons: ["CIAM", "Auth0"],
-    logo: "/logos/traxent.svg",
     projects: [
       {
         title: "Customer identity build",
@@ -257,10 +259,10 @@ export const clients: Client[] = [
     location: "Europe (Remote, UK)",
     sector: "Industry",
     headline:
-      "Identity lead across two M&A integrations for a rail business operating within UK critical national infrastructure — a construction acquisition and a defence acquisition.",
+      "Identity lead across two M&A integrations for a rail business operating within UK critical national infrastructure: a construction acquisition and a defence acquisition.",
     highlights: [
       "Okta SME for the global rollout across multiple regions and time zones",
-      "Owned the assessment and approval gate for acquired applications — integrate, compensate, or retire",
+      "Owned the assessment and approval gate for acquired applications: integrate, compensate, or retire",
       "Drove application rationalisation across the merged estate, eliminating duplicate tooling and licence cost",
     ],
     stack: ["Okta", "Okta Identity Governance (OIG)", "SSO", "M&A Integration", "Vendor Mgmt"],
@@ -296,7 +298,7 @@ export const clients: Client[] = [
   {
     slug: "babbel",
     company: "Babbel",
-    role: "Cybersecurity Consultant — Identity and Endpoint (Contract)",
+    role: "Cybersecurity Consultant, Identity and Endpoint (Contract)",
     start: "Jul 2024",
     end: "Jun 2025",
     location: "Berlin, DE (Remote, UK)",
@@ -352,13 +354,13 @@ export const clients: Client[] = [
   {
     slug: "ki-insurance",
     company: "Ki Insurance",
-    role: "IAM Engineer — Identity Separation Programme (Contract)",
+    role: "IAM Engineer, Identity Separation Programme (Contract)",
     start: "Jun 2024",
     end: "Feb 2025",
     location: "London, UK",
     sector: "FinTech",
     headline:
-      "Identity workstream lead through a corporate separation in the Lloyd's of London insurance market — delivering a standalone Microsoft Entra ID environment without service interruption.",
+      "Identity workstream lead through a corporate separation in the Lloyd's of London insurance market, delivering a standalone Microsoft Entra ID environment without service interruption.",
     highlights: [
       "Delivered the standalone Entra ID environment for the separated business, without service interruption",
       "Designed the Conditional Access baseline, access package model and PIM configuration for the new tenant",
@@ -403,13 +405,13 @@ export const clients: Client[] = [
   {
     slug: "lifebit",
     company: "Lifebit",
-    role: "Risk & Compliance Security Architect — IAM Specialist",
+    role: "Risk & Compliance Security Architect, IAM Specialist",
     start: "Nov 2023",
     end: "Apr 2024",
     location: "London, UK",
     sector: "Healthcare",
     headline:
-      "Assessed and remediated the identity and device control environment against two external assurance frameworks concurrently — SOC 2 Type II and FedRAMP.",
+      "Assessed and remediated the identity and device control environment against two external assurance frameworks at once: SOC 2 Type II and FedRAMP.",
     highlights: [
       "Owned SOC 2 Type II policy authoring, control implementation, and audit prep",
       "Implemented FedRAMP baseline controls and continuous monitoring",
@@ -417,7 +419,7 @@ export const clients: Client[] = [
     ],
     stack: ["SOC 2 Type II", "FedRAMP", "MDM", "EDR", "Windows Defender (macOS)", "GRC"],
     ribbons: ["FedRAMP", "SOC 2 Type II", "Government-ready"],
-    logo: "/logos/lifebit.svg",
+    logo: "/logos/lifebit.png",
     projects: [
       {
         title: "SOC 2 Type II",
@@ -449,7 +451,7 @@ export const clients: Client[] = [
   {
     slug: "depop",
     company: "Depop",
-    role: "Senior Systems Administrator — Identity & Access (Okta SME)",
+    role: "Senior Systems Administrator, Identity & Access (Okta SME)",
     start: "Aug 2022",
     end: "Nov 2023",
     location: "London, UK",
@@ -490,7 +492,7 @@ export const clients: Client[] = [
         bullets: [
           "Oversaw EDR & XDR via CrowdStrike Falcon",
           "Administered Google Workspace, automated user access, and built DLP alerts",
-          "Managed Slack Enterprise Grid, third-party apps, and SaaS tools — including custom Slack apps",
+          "Managed Slack Enterprise Grid, third-party apps, and SaaS tools, including custom Slack apps",
           "Implemented data-retention policies and utilised DLP tools",
         ],
       },
@@ -510,7 +512,7 @@ export const clients: Client[] = [
   {
     slug: "convatec",
     company: "Convatec",
-    role: "EUC Engineer — Okta Subject Matter Expert",
+    role: "EUC Engineer, Okta Subject Matter Expert",
     start: "Feb 2022",
     end: "Aug 2022",
     location: "London, UK",
@@ -544,7 +546,7 @@ export const clients: Client[] = [
         bullets: [
           "Managed Okta for 8,000+ global users, oversaw LDAP, and enabled SSO with third-party vendors",
           "Migrated and integrated applications behind Okta SSO",
-          "Administered multi-organisational Okta, Google Workspace, and MS365 licensing — incl. SharePoint and OneDrive",
+          "Administered multi-organisational Okta, Google Workspace, and MS365 licensing, including SharePoint and OneDrive",
           "Provided escalated support for Azure AD and Active Directory",
           "Developed custom scripts for Okta Workflows and API utilisation",
         ],
@@ -570,6 +572,7 @@ export const clients: Client[] = [
 
   {
     slug: "paddle",
+    earlier: true,
     company: "Paddle",
     role: "IT Support Engineer",
     start: "Mar 2021",
@@ -577,7 +580,7 @@ export const clients: Client[] = [
     location: "London, UK",
     sector: "SaaS",
     headline:
-      "Macros-to-pipelines IT — DevOps tooling (Kubernetes, Terraform, Jenkins, Docker), Okta SSO/SCIM, and zero-touch macOS deployment.",
+      "IT support with a DevOps streak: DevOps tooling (Kubernetes, Terraform, Jenkins, Docker), Okta SSO/SCIM, and zero-touch macOS deployment.",
     highlights: [
       "No-touch macOS deployment via simpleMDM",
       "Okta SSO + SCIM application provisioning",
@@ -619,6 +622,7 @@ export const clients: Client[] = [
 
   {
     slug: "memrise",
+    earlier: true,
     company: "Memrise",
     role: "Junior IT Support Engineer",
     start: "May 2019",
@@ -626,13 +630,13 @@ export const clients: Client[] = [
     location: "London, UK",
     sector: "EdTech",
     headline:
-      "First IT role — Mac support, Google Workspace, Jamf zero-touch deployment, and office network buildout.",
+      "First IT role: Mac support, Google Workspace, Jamf zero-touch deployment, and office network buildout.",
     highlights: [
       "Implemented Jamf MDM with Zero-Touch Deployment",
       "Set up new office space network end-to-end (Ubiquiti)",
     ],
     stack: ["Jamf", "Google Workspace", "Ubiquiti", "Slack"],
-    logo: "/logos/memrise.svg",
+    logo: "/logos/memrise.png",
     projects: [
       {
         title: "Support & deployment",
@@ -656,6 +660,7 @@ export const clients: Client[] = [
 
   {
     slug: "apple",
+    earlier: true,
     company: "Apple",
     role: "Technical Specialist",
     start: "Aug 2017",
@@ -663,7 +668,7 @@ export const clients: Client[] = [
     location: "London, UK",
     sector: "Consumer",
     headline:
-      "Front-line technical support at the Apple Store — Genius Bar customer support across iOS, iPadOS, and macOS.",
+      "Front-line technical support at the Apple Store: Genius Bar customer support across iOS, iPadOS, and macOS.",
     highlights: [
       "Genius Bar customer support",
       "Customer-facing iOS, iPadOS, and macOS troubleshooting",

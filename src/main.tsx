@@ -1,32 +1,19 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App";
-import "./index.css";
-import { Auth0Provider } from "@auth0/auth0-react";
 import { ThemeProvider } from "./theme/ThemeProvider";
 
-// Auth0 is wired up for an eventual CIAM / gated-content demo. It's optional:
-// if the env vars are absent at build time, the site renders without it. This
-// keeps the public-facing portfolio functional even when no Auth0 tenant is
-// configured.
-const domain = import.meta.env.VITE_AUTH0_DOMAIN;
-const clientId = import.meta.env.VITE_AUTH0_CLIENT_ID;
-const auth0Configured = Boolean(domain && clientId);
-
-const tree = auth0Configured ? (
-  <Auth0Provider
-    domain={domain as string}
-    clientId={clientId as string}
-    authorizationParams={{ redirect_uri: window.location.origin }}
-  >
-    <App />
-  </Auth0Provider>
-) : (
-  <App />
-);
-
+// Each page is prerendered to static HTML at build time (see
+// scripts/prerender.mjs) so crawlers and link previews get real content.
+// The client renders fresh over it rather than hydrating: the markup is the
+// same, and this avoids hydration warnings from theme-dependent UI.
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <ThemeProvider>{tree}</ThemeProvider>
+    <ThemeProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </ThemeProvider>
   </React.StrictMode>,
 );

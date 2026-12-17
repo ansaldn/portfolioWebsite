@@ -45,26 +45,32 @@
     -->
     <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 
-    <!-- SEO + social -->
-    <title>David Ansa — Head of IAM &amp; Identity Access Management Architect | SailPoint, Okta, Entra</title>
+    <!-- SEO + social. These are the home page's values; scripts/prerender.mjs
+         rewrites title, description, canonical and og:* for every page. -->
+    <title>David Ansa | Identity &amp; Access Management Architect, London</title>
     <meta
       name="description"
-      content="David Ansa is an Identity &amp; Access Management architect and Head of IAM in London, UK. Identity governance (SailPoint ISC), access management (Okta, Microsoft Entra) and privileged access across estates of 3,000–30,000+ users in regulated environments — SOX ITGC, SOC 2 Type II and FedRAMP."
-    />
-    <meta
-      name="keywords"
-      content="Head of IAM, IAM architect, identity and access management architect, identity governance, IGA, SailPoint Identity Security Cloud, SailPoint IdentityNow, Okta, Okta Identity Governance, Microsoft Entra ID Governance, privileged access management, PAM, SCIM, SSO, RBAC, joiner mover leaver, access certification, SOX ITGC, SOC 2 Type II, FedRAMP, London, UK"
+      content="IAM architect and consultant in London. I design and build identity governance (SailPoint ISC), access management (Okta, Microsoft Entra) and privileged access for regulated organisations of 3,000 to 30,000+ people."
     />
     <meta name="author" content="David Ansa" />
-    <meta property="og:title" content="David Ansa — Head of IAM &amp; Identity Access Management Architect" />
-    <meta property="og:description" content="IAM architect who designs identity governance capability and then builds it. SailPoint ISC, Okta, Microsoft Entra and privileged access across regulated estates of 3,000–30,000+ users." />
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <meta property="og:site_name" content="David Ansa" />
+    <meta property="og:title" content="David Ansa | Identity &amp; Access Management Architect, London" />
+    <meta property="og:description" content="IAM architect and consultant in London. I design and build identity governance (SailPoint ISC), access management (Okta, Microsoft Entra) and privileged access for regulated organisations of 3,000 to 30,000+ people." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://davidansa.com/" />
-    <meta property="og:image" content="https://davidansa.com/assets/images/Memoji.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://davidansa.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="David Ansa, Identity and Access Management Architect" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="canonical" href="https://davidansa.com/" />
-    <link rel="icon" type="image/png" href="/assets/images/Memoji.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Structured data — helps search engines understand who David is and
          what he does. JSON-LD is data, not executed script, so it is not
@@ -77,11 +83,12 @@
           "@type": "Person",
           "@id": "https://davidansa.com/#person",
           "name": "David Ansa",
-          "jobTitle": "Head of IAM / Identity & Access Management Architect",
-          "description": "Identity & Access Management architect and Head of IAM specialising in identity governance (SailPoint Identity Security Cloud), access management (Okta, Microsoft Entra ID) and privileged access across regulated estates of 3,000–30,000+ users.",
+          "jobTitle": "Identity & Access Management Architect",
+          "description": "Identity & Access Management architect and consultant specialising in identity governance (SailPoint Identity Security Cloud), access management (Okta, Microsoft Entra ID) and privileged access across regulated estates of 3,000–30,000+ users.",
           "url": "https://davidansa.com/",
-          "image": "https://davidansa.com/assets/images/Memoji.png",
+          "image": "https://davidansa.com/og-image.png",
           "sameAs": ["https://www.linkedin.com/in/davidansa"],
+          "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "BA (Hons) Computer Science, First Class" },
           "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
           "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Greenwich" },
           "knowsAbout": [
