@@ -1,135 +1,215 @@
 import { Link } from "react-router-dom";
-import HeroSection from "../components/HeroSection";
-import CredentialsCarousel from "../components/CredentialsCarousel";
-import IndustryShowcase from "../components/IndustryShowcase";
-import ProgrammeStrip from "../components/ProgrammeStrip";
-import SkillsStrip from "../components/SkillsStrip";
-import { education } from "../data/credentials";
-import "./HomePage.css";
+import AccessBadge from "../components/AccessBadge";
+import LogoWall from "../components/LogoWall";
+import { programmes } from "../data/programmes";
+import { skillGroups, valueProps } from "../data/skills";
+import {
+  clearance,
+  currentCertifications,
+  education,
+  previousCertifications,
+} from "../data/credentials";
+import { LINKEDIN_URL } from "../data/site";
 
-const HomePage = () => {
-  return (
-    <main>
-      <HeroSection />
-
-      {/* 1. Proof first — where I've delivered */}
-      <section className="section section--alt" id="clients">
-        <div className="container-narrow">
-          <div className="section-heading section-heading--row">
-            <div>
-              <span className="eyebrow">CLIENTS</span>
-              <h2>Where I've delivered</h2>
-              <p>
-                Engagements across gaming, fintech, industry, healthcare,
-                edtech, retail and SaaS. Hover an industry to spotlight the
-                companies — or open the full page for the deep dives.
-              </p>
-            </div>
-            <Link to="/clients" className="btn btn-outline-primary">
-              View all clients →
-            </Link>
-          </div>
-
-          <IndustryShowcase />
-        </div>
-      </section>
-
-      {/* 2. Flagship architecture work */}
-      <section className="section" id="programmes">
-        <div className="container-narrow">
-          <div className="section-heading">
-            <span className="eyebrow">SELECTED PROGRAMME DELIVERY</span>
-            <h2>Architecture, and the delivery behind it</h2>
-            <p>
-              Four programmes that show the shape of the work — the problem,
-              the design decision, and the judgement applied. Written at the
-              level a CISO or Head of Security actually needs.
-            </p>
-          </div>
-          <ProgrammeStrip />
-        </div>
-      </section>
-
-      {/* 3. What I do — capabilities */}
-      <section className="section section--alt" id="skills">
-        <div className="container-narrow">
-          <div className="section-heading">
-            <span className="eyebrow">CAPABILITIES</span>
-            <h2>What I bring to the engagement</h2>
-            <p>
-              What commercial and government clients hire me for — identity
-              governance, access management, privileged access and regulated
-              delivery — and the platforms I build them on.
-            </p>
-          </div>
-          <SkillsStrip />
-        </div>
-      </section>
-
-      {/* 4. Credentials that back it up */}
-      <section className="section" id="credentials">
-        <div className="container-narrow">
-          <div className="section-heading">
-            <span className="eyebrow">CREDENTIALS</span>
-            <h2>Certifications &amp; education</h2>
-            <p>
-              The qualifications that back the work — Microsoft &amp; Okta
-              certifications, plus a 1st-Class Computer Science degree from
-              the University of Greenwich.
-            </p>
-          </div>
-
-          <CredentialsCarousel />
-
-          <div className="home__education">
-            {education.map((e) => (
-              <div key={e.qualification} className="home__education-item">
-                <div className="home__education-degree">
-                  {e.qualification}
-                  {e.grade && (
-                    <span className="home__education-grade"> — {e.grade}</span>
-                  )}
-                </div>
-                <div className="home__education-meta">
-                  {e.institution}  ·  {e.period}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Conversion */}
-      <section className="section" id="contact">
-        <div className="container-narrow home__cta-band surface-card">
+const HomePage = () => (
+  <>
+    <section className="intro">
+      <div className="wrap">
+        <div className="intro__grid">
           <div>
-            <h2 className="home__cta-title">
-              Building or fixing an identity capability?
-            </h2>
-            <p className="home__cta-text">
-              I'm open to Head of IAM and identity architecture roles, and to
-              commercial and government engagements — IGA programmes,
-              privileged access, identity modernisation, M&amp;A integration
-              and regulated delivery.
+            <p className="kicker">
+              Identity &amp; access management architect · London
+            </p>
+            <h1>Identity governance, designed and built.</h1>
+            <p className="intro__text">
+              I'm <strong>David Ansa</strong>. I design and deliver identity
+              governance, access management and privileged access for regulated
+              organisations of 3,000 to 30,000+ people: SailPoint, Okta and
+              Microsoft Entra, and the audit work that comes with SOX, SOC 2 and
+              FedRAMP. I stay hands-on to build it, so the plan is one that can
+              actually be delivered.
+            </p>
+            <div className="actions">
+              <Link to="/engage" className="btn">
+                Book a call
+              </Link>
+              <Link to="/clients" className="btn btn--ghost">
+                See client work
+              </Link>
+            </div>
+          </div>
+          <AccessBadge />
+        </div>
+      </div>
+    </section>
+
+    <section className="section" aria-labelledby="work-heading">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="work-heading">Selected work</h2>
+          <p>
+            Four programmes, with the problem, the design decision and the
+            judgement behind it.
+          </p>
+        </div>
+
+        <ul className="work-list">
+          {programmes.map((p) => (
+            <li key={p.slug} className="work-item">
+              <p className="work-item__context">{p.context}</p>
+              <h3>{p.title}</h3>
+              <p>{p.description}</p>
+              <ul>
+                {p.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+              <ul className="chips" aria-label="Platforms and frameworks">
+                {p.tags.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              {p.clientSlug && (
+                <Link to={`/clients#${p.clientSlug}`} className="arrow-link">
+                  Read the engagement
+                  <span className="visually-hidden">: {p.title}</span>
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section className="section section--alt" aria-labelledby="clients-heading">
+      <div className="wrap">
+        <div className="section-head section-head--split">
+          <div>
+            <h2 id="clients-heading">Clients</h2>
+            <p>
+              Gaming, fintech and insurance, industry, healthcare, edtech,
+              retail and SaaS.
             </p>
           </div>
-          <div className="home__cta-actions">
-            <Link className="btn btn-primary btn-lg" to="/engage">
-              Book a call
-            </Link>
-            <a
-              className="btn btn-outline-primary btn-lg"
-              href="https://linkedin.com/in/davidansa"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
+          <Link to="/clients" className="arrow-link">
+            All engagements in detail
+          </Link>
+        </div>
+        <LogoWall />
+      </div>
+    </section>
+
+    <section className="section" aria-labelledby="skills-heading">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="skills-heading">What I work on</h2>
+        </div>
+        <div className="columns">
+          {valueProps.map((v) => (
+            <div key={v.headline}>
+              <h3>{v.headline}</h3>
+              <p>{v.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="platforms">
+          {skillGroups.map((g) => (
+            <div key={g.title}>
+              <h3>{g.title}</h3>
+              <ul className="chips">
+                {g.skills.map((sk) => (
+                  <li key={sk}>{sk}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section
+      className="section section--alt"
+      aria-labelledby="background-heading"
+    >
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="background-heading">Background</h2>
+        </div>
+        <div className="background-grid">
+          <div>
+            <h3>Education</h3>
+            <ul>
+              {education.map((e) => (
+                <li key={e.qualification}>
+                  {e.qualification}
+                  {e.grade ? `, ${e.grade}` : ""}
+                  <span className="muted">
+                    {e.institution}, {e.period}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Clearance</h3>
+            <ul>
+              <li>
+                {clearance.name}
+                <span className="muted">{clearance.detail}</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Certifications</h3>
+            <ul>
+              {currentCertifications.map((c) => (
+                <li key={c.name}>
+                  {c.name}
+                  <span className="muted">{c.held}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="muted" style={{ fontSize: "0.9375rem" }}>
+              Previously held:{" "}
+              {previousCertifications
+                .map((c) => `${c.name} (${c.held})`)
+                .join("; ")}
+              .
+            </p>
           </div>
         </div>
-      </section>
-    </main>
-  );
-};
+      </div>
+    </section>
+
+    <section className="section" aria-labelledby="cta-heading">
+      <div className="wrap cta">
+        <div>
+          <h2 id="cta-heading">Building or fixing an identity programme?</h2>
+          <p>
+            I take on IGA programmes, privileged access, identity modernisation,
+            M&amp;A integration and regulated delivery, as a consultant or on
+            contract. I'm also open to conversations about permanent Head of IAM
+            roles.
+          </p>
+        </div>
+        <div className="actions">
+          <Link to="/engage" className="btn">
+            Book a call
+          </Link>
+          <a
+            href={LINKEDIN_URL}
+            className="btn btn--ghost"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </>
+);
 
 export default HomePage;

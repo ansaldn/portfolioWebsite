@@ -7,3 +7,8 @@
 # github_repo         = "ansaldn/portfolioWebsite"
 # github_branch       = "main"
 # rate_limit_per_5min = 2000
+
+# Pricing-guide API (see README, "Pricing guide"). Off until you set these.
+# enable_pricing_api   = true
+# pricing_notify_email = "you@example.com"
+# turnstile_secret_key = "0x4AAAAAAA..."   # Turnstile SECRET key

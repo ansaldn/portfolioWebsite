@@ -32,13 +32,8 @@ function readInitialTheme(): Theme {
   } catch {
     /* localStorage unavailable */
   }
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-color-scheme: dark)").matches
-  ) {
-    return "dark";
-  }
-  return "light";
+  // Dark is the site default; light is one click away.
+  return "dark";
 }
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
@@ -54,23 +49,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [theme]);
 
-  // If the user hasn't made an explicit choice this session, follow the OS.
-  useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
-    if (!mq) return;
-    const onChange = (e: MediaQueryListEvent) => {
-      let hasExplicit = false;
-      try {
-        hasExplicit = localStorage.getItem(`${STORAGE_KEY}:explicit`) === "1";
-      } catch {
-        /* ignore */
-      }
-      if (!hasExplicit) setThemeState(e.matches ? "dark" : "light");
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
   const setTheme = useCallback((t: Theme) => {
     try {
       localStorage.setItem(`${STORAGE_KEY}:explicit`, "1");
@@ -83,11 +61,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const toggleTheme = useCallback(() => {
     setThemeState((prev) => {
       const next = prev === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem(`${STORAGE_KEY}:explicit`, "1");
-      } catch {
-        /* ignore */
-      }
       return next;
     });
   }, []);

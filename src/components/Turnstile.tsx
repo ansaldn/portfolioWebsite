@@ -139,15 +139,12 @@ const Turnstile = ({ siteKey, onVerify, onExpire, onError }: TurnstileProps) => 
 
   return (
     <div className="turnstile">
-      <div ref={ref} className="turnstile-widget" />
-      {status === "loading" && (
-        <p className="turnstile-msg">Loading verification…</p>
-      )}
+      <div ref={ref} />
+      {status === "loading" && <p>Loading the check…</p>}
       {status === "error" && (
-        <p className="turnstile-msg turnstile-msg--error">
-          Couldn't load the verification check. Disable any ad/script blockers
-          and reload. If this persists, the site key may be missing or this
-          domain isn't allowed in Cloudflare Turnstile yet.
+        <p className="is-error" role="alert">
+          The human check couldn't load. If you use an ad or script blocker,
+          allow challenges.cloudflare.com and reload the page.
         </p>
       )}
     </div>

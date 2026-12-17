@@ -2,6 +2,8 @@
 
 This document captures the original security pass on `ansaldn/portfolioWebsite`. It's split into: what was fixed in this pass, what you need to verify manually (Auth0), and hardening that has since been implemented on AWS.
 
+> **Update (Dec 2026):** Auth0 has since been removed from the site (it was never used for sign-in), along with Bootstrap. The pricing-guide API in `api/` verifies Turnstile server-side; see `infra/README.md`.
+
 > **Hosting note:** the site now runs entirely on AWS (S3 + CloudFront + WAF), deployed via GitHub Actions on push to `main`. Some items below were originally written while the site was on static hosting without custom response headers; the "deferred" hardening they describe has since been delivered through the CloudFront response-headers policy in `infra/cloudfront.tf`. See the June 2026 section at the end for the current state.
 
 ## Findings fixed in this pass
@@ -115,7 +117,7 @@ Two new third-party origins are now allowed, scoped as tightly as the features r
 - `https://challenges.cloudflare.com` — Cloudflare Turnstile. Added to `script-src` (its widget JS), `connect-src` (token exchange) and `frame-src` (the challenge iframe).
 - `https://calendar.google.com` — added to `frame-src` only, for the Google Calendar appointment-schedule embed.
 
-The previously unconditional `script-src 'self'` would have blocked both Turnstile *and* the new no-flash theme bootstrap script. Rather than open the policy with `'unsafe-inline'`, the inline theme script is whitelisted by its **sha256 hash** (`sha256-FM9335IYB+CagqAQ5LlFs4CWc4d0wQH8kSORA7tA04I=`). If you edit that script in `index.html`, recompute the hash and update it in **both** `index.html` and `infra/cloudfront.tf`:
+The previously unconditional `script-src 'self'` would have blocked both Turnstile *and* the new no-flash theme bootstrap script. Rather than open the policy with `'unsafe-inline'`, the inline theme script is whitelisted by its **sha256 hash** (`sha256-i2KTYU65BrnzqYQiYYUtbZOaxO/X1rr5It0YQbaGEJI=`). If you edit that script in `index.html`, recompute the hash and update it in **both** `index.html` and `infra/cloudfront.tf`:
 
 ```bash
 printf '%s' '<exact script contents>' | openssl dgst -sha256 -binary | openssl base64

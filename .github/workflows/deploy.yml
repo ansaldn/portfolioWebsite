@@ -40,14 +40,19 @@ jobs:
       - name: Type-check + build
         run: npm run build
         env:
-          # Surfaced at build time so CSP knows the Auth0 connect-src host.
-          # Public values; safe to commit. Set them as repo variables in
-          # Settings → Variables → Actions if/when used.
-          VITE_AUTH0_DOMAIN: ${{ vars.VITE_AUTH0_DOMAIN }}
-          VITE_AUTH0_CLIENT_ID: ${{ vars.VITE_AUTH0_CLIENT_ID }}
+          # Public build-time values (repo variables). See README.
           VITE_FORMSPREE_ENDPOINT: ${{ vars.VITE_FORMSPREE_ENDPOINT }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
           VITE_GCAL_EMBED_URL: ${{ vars.VITE_GCAL_EMBED_URL }}
+          # Set to /api/pricing-request once the pricing API is applied in
+          # infra/ (enable_pricing_api = true). Unset = form shows a fallback.
+          VITE_PRICING_API: ${{ vars.VITE_PRICING_API }}
+
+      - name: Test pricing API
+        working-directory: api
+        run: |
+          npm ci
+          npm test
 
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4
@@ -66,16 +71,37 @@ jobs:
             --cache-control "public, max-age=31536000, immutable" \
             --no-progress
 
-      # Pass 2 — everything else (index.html, CNAME, logos, etc.) gets no-cache
+      # Pass 2 — everything else (HTML pages, logos, etc.) gets no-cache
       # so users always pull the latest entry point. Two-pass approach is
       # standard because `aws s3 sync` can't set per-pattern cache headers.
+      # The extensionless page keys from pass 3 are excluded so --delete
+      # doesn't remove them.
       - name: Sync everything else (no-cache)
         run: |
+          EXCLUDES=()
+          while read -r route; do
+            [ -n "$route" ] && EXCLUDES+=(--exclude "$route")
+          done < dist/routes.txt
           aws s3 sync dist/ "s3://${{ vars.AWS_SITE_BUCKET }}/" \
             --delete \
             --exclude "assets/*" \
+            --exclude "routes.txt" \
+            "${EXCLUDES[@]}" \
             --cache-control "no-cache, must-revalidate" \
             --no-progress
+
+      # Pass 3 — each prerendered page also at its clean URL (/clients, not
+      # /clients/index.html). S3 has no directory index, so upload the page's
+      # HTML under the extensionless key with an explicit content type.
+      - name: Upload clean page URLs
+        run: |
+          while read -r route; do
+            [ -z "$route" ] && continue
+            aws s3 cp "dist/$route/index.html" "s3://${{ vars.AWS_SITE_BUCKET }}/$route" \
+              --content-type "text/html; charset=utf-8" \
+              --cache-control "no-cache, must-revalidate" \
+              --no-progress
+          done < dist/routes.txt
 
       - name: Invalidate CloudFront
         run: |
