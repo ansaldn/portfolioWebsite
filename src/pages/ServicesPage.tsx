@@ -31,50 +31,57 @@ const ServicesPage = () => (
         <h2 id="services-heading" className="visually-hidden">
           Services
         </h2>
-        {services.map((s) => (
-          <article key={s.slug} id={s.slug} className="service">
-            <div>
-              <h3>{s.title}</h3>
-              <p className="service__tagline">{s.tagline}</p>
-            </div>
-            <div className="service__body">
-              <p>{s.description}</p>
-              <p className="service__label">What you get</p>
-              <ul>
-                {s.deliverables.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-              <p className="service__meta">
-                <strong>Typical stack:</strong> {s.stack.join(", ")}
-              </p>
-              {s.proof.length > 0 && (
+        <div className="services-grid">
+          {services.map((s) => (
+            <article key={s.slug} id={s.slug} className="service">
+              <div>
+                <h3>{s.title}</h3>
+                <p className="service__tagline">{s.tagline}</p>
+              </div>
+              <div className="service__body">
+                <p>{s.description}</p>
+                <p className="service__label">What you get</p>
+                <ul>
+                  {s.deliverables.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
                 <p className="service__meta">
-                  <strong>Delivered for:</strong>{" "}
-                  {s.proof.map((slug, i) => {
-                    const c = companyFor(slug);
-                    if (!c) return null;
-                    return (
-                      <span key={slug}>
-                        {i > 0 && ", "}
-                        <Link to={`/clients#${slug}`}>{c.company}</Link>
-                      </span>
-                    );
-                  })}
+                  <strong>Typical stack:</strong> {s.stack.join(", ")}
                 </p>
-              )}
-              <p style={{ marginTop: "1rem" }}>
-                <Link to={`/contact?topic=${s.slug}`} className="arrow-link">
-                  Send a brief about this<span className="visually-hidden">: {s.title}</span>
-                </Link>
-              </p>
-            </div>
-          </article>
-        ))}
+                {s.proof.length > 0 && (
+                  <p className="service__meta">
+                    <strong>Delivered for:</strong>{" "}
+                    {s.proof.map((slug, i) => {
+                      const c = companyFor(slug);
+                      if (!c) return null;
+                      return (
+                        <span key={slug}>
+                          {i > 0 && ", "}
+                          <Link to={`/clients#${slug}`}>{c.company}</Link>
+                        </span>
+                      );
+                    })}
+                  </p>
+                )}
+                <p className="service__more">
+                  <Link to={`/contact?topic=${s.slug}`} className="arrow-link">
+                    Send a brief about this
+                    <span className="visually-hidden">: {s.title}</span>
+                  </Link>
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
-    <section className="section section--alt" id="how-i-work" aria-labelledby="phases-heading">
+    <section
+      className="section section--alt"
+      id="how-i-work"
+      aria-labelledby="phases-heading"
+    >
       <div className="wrap">
         <div className="section-head">
           <h2 id="phases-heading">How engagements run</h2>
@@ -87,7 +94,9 @@ const ServicesPage = () => (
           {engagementPhases.map((p) => (
             <li key={p.number}>
               <h3>{p.title}</h3>
-              <p className="muted" style={{ marginBottom: "0.5rem" }}>{p.duration}</p>
+              <p className="muted" style={{ marginBottom: "0.5rem" }}>
+                {p.duration}
+              </p>
               <p>{p.description}</p>
               <ul>
                 {p.outcomes.map((o) => (

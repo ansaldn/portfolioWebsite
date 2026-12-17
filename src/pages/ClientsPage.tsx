@@ -43,12 +43,17 @@ const Engagement = ({ c, open }: { c: Client; open: boolean }) => (
         <li key={h}>{h}</li>
       ))}
     </ul>
-    <p className="engagement__stack">{c.stack.join(" · ")}</p>
+    <ul className="chips engagement__stack" aria-label="Stack">
+      {c.stack.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
 
     {c.projects.length > 0 && (
       <details className="disclosure" open={open}>
         <summary>
-          Project detail<span className="visually-hidden"> for {c.company}</span>
+          Project detail
+          <span className="visually-hidden"> for {c.company}</span>
         </summary>
         {c.projects.map((p) => (
           <div key={p.title}>
@@ -129,7 +134,12 @@ const ClientsPage = () => {
                 </button>
               ))}
             </div>
-            <p className="muted" role="status" aria-live="polite" style={{ margin: 0 }}>
+            <p
+              className="muted"
+              role="status"
+              aria-live="polite"
+              style={{ margin: 0 }}
+            >
               {filtering
                 ? `Showing ${filtered.length} of ${main.length} engagements`
                 : ""}
@@ -156,28 +166,35 @@ const ClientsPage = () => {
               IT support and end-user computing roles before moving into
               identity full time.
             </p>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Company</th>
-                  <th scope="col">Role</th>
-                  <th scope="col">Dates</th>
-                  <th scope="col">Focus</th>
-                </tr>
-              </thead>
-              <tbody>
-                {earlier.map((c) => (
-                  <tr key={c.slug} id={c.slug}>
-                    <th scope="row">{c.company}</th>
-                    <td>{c.role}</td>
-                    <td style={{ whiteSpace: "nowrap" }}>
-                      {c.start} – {c.end}
-                    </td>
-                    <td>{c.headline}</td>
+            <div
+              className="earlier__table"
+              role="region"
+              aria-label="Earlier roles table, scrolls sideways on small screens"
+              tabIndex={0}
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Company</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Dates</th>
+                    <th scope="col">Focus</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {earlier.map((c) => (
+                    <tr key={c.slug} id={c.slug}>
+                      <th scope="row">{c.company}</th>
+                      <td>{c.role}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>
+                        {c.start} – {c.end}
+                      </td>
+                      <td>{c.headline}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         )}
 

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import AccessBadge from "../components/AccessBadge";
 import LogoWall from "../components/LogoWall";
 import { programmes } from "../data/programmes";
 import { skillGroups, valueProps } from "../data/skills";
@@ -14,38 +15,31 @@ const HomePage = () => (
   <>
     <section className="intro">
       <div className="wrap">
-        <h1>I design and build identity governance for regulated organisations.</h1>
-        <p className="intro__text">
-          I'm <strong>David Ansa</strong>, an identity and access management
-          architect based in London. For the last five years I've worked on
-          identity estates of 3,000 to 30,000+ people: SailPoint, Okta and
-          Microsoft Entra, privileged access, and the audit work that comes
-          with SOX, SOC 2 and FedRAMP. I do the architecture and I build it,
-          so the plan is one that can actually be delivered.
-        </p>
-        <div className="actions">
-          <Link to="/engage" className="btn">
-            Book a call
-          </Link>
-          <Link to="/clients" className="btn btn--ghost">
-            See client work
-          </Link>
+        <div className="intro__grid">
+          <div>
+            <p className="kicker">
+              Identity &amp; access management architect · London
+            </p>
+            <h1>Identity governance, designed and built.</h1>
+            <p className="intro__text">
+              I'm <strong>David Ansa</strong>. I design and deliver identity
+              governance, access management and privileged access for regulated
+              organisations of 3,000 to 30,000+ people: SailPoint, Okta and
+              Microsoft Entra, and the audit work that comes with SOX, SOC 2 and
+              FedRAMP. I stay hands-on to build it, so the plan is one that can
+              actually be delivered.
+            </p>
+            <div className="actions">
+              <Link to="/engage" className="btn">
+                Book a call
+              </Link>
+              <Link to="/clients" className="btn btn--ghost">
+                See client work
+              </Link>
+            </div>
+          </div>
+          <AccessBadge />
         </div>
-
-        <dl className="facts">
-          <div>
-            <dt>Working on</dt>
-            <dd>IGA, access management, privileged access</dd>
-          </div>
-          <div>
-            <dt>Platforms</dt>
-            <dd>SailPoint ISC, Okta, Microsoft Entra</dd>
-          </div>
-          <div>
-            <dt>Available for</dt>
-            <dd>Consulting and contract work, and permanent Head of IAM roles</dd>
-          </div>
-        </dl>
       </div>
     </section>
 
@@ -62,24 +56,25 @@ const HomePage = () => (
         <ul className="work-list">
           {programmes.map((p) => (
             <li key={p.slug} className="work-item">
-              <div>
-                <h3>{p.title}</h3>
-                <p className="work-item__context">{p.context}</p>
-                {p.clientSlug && (
-                  <Link to={`/clients#${p.clientSlug}`} className="arrow-link">
-                    Read the engagement<span className="visually-hidden">: {p.title}</span>
-                  </Link>
-                )}
-              </div>
-              <div className="work-item__body">
-                <p>{p.description}</p>
-                <ul>
-                  {p.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-                <p className="work-item__stack">{p.tags.join(" · ")}</p>
-              </div>
+              <p className="work-item__context">{p.context}</p>
+              <h3>{p.title}</h3>
+              <p>{p.description}</p>
+              <ul>
+                {p.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+              <ul className="chips" aria-label="Platforms and frameworks">
+                {p.tags.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              {p.clientSlug && (
+                <Link to={`/clients#${p.clientSlug}`} className="arrow-link">
+                  Read the engagement
+                  <span className="visually-hidden">: {p.title}</span>
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -122,14 +117,21 @@ const HomePage = () => (
           {skillGroups.map((g) => (
             <div key={g.title}>
               <h3>{g.title}</h3>
-              <p>{g.skills.join(", ")}</p>
+              <ul className="chips">
+                {g.skills.map((sk) => (
+                  <li key={sk}>{sk}</li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <section className="section section--alt" aria-labelledby="background-heading">
+    <section
+      className="section section--alt"
+      aria-labelledby="background-heading"
+    >
       <div className="wrap">
         <div className="section-head">
           <h2 id="background-heading">Background</h2>
@@ -185,10 +187,10 @@ const HomePage = () => (
         <div>
           <h2 id="cta-heading">Building or fixing an identity programme?</h2>
           <p>
-            I take on IGA programmes, privileged access, identity
-            modernisation, M&amp;A integration and regulated delivery, as a
-            consultant or on contract. I'm also open to conversations about
-            permanent Head of IAM roles.
+            I take on IGA programmes, privileged access, identity modernisation,
+            M&amp;A integration and regulated delivery, as a consultant or on
+            contract. I'm also open to conversations about permanent Head of IAM
+            roles.
           </p>
         </div>
         <div className="actions">
@@ -201,7 +203,8 @@ const HomePage = () => (
             target="_blank"
             rel="noopener noreferrer"
           >
-            LinkedIn<span className="visually-hidden"> (opens in a new tab)</span>
+            LinkedIn
+            <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </div>
       </div>

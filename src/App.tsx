@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./styles/site.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";

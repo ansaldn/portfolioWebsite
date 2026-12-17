@@ -50,7 +50,7 @@ resource "aws_cloudfront_response_headers_policy" "security" {
     content_security_policy {
       content_security_policy = join(" ", [
         "default-src 'self';",
-        "script-src 'self' 'sha256-FM9335IYB+CagqAQ5LlFs4CWc4d0wQH8kSORA7tA04I=' https://challenges.cloudflare.com;",
+        "script-src 'self' 'sha256-i2KTYU65BrnzqYQiYYUtbZOaxO/X1rr5It0YQbaGEJI=' https://challenges.cloudflare.com;",
         "style-src 'self' 'unsafe-inline';",
         "font-src 'self' data:;",
         "img-src 'self' data:;",

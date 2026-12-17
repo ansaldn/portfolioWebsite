@@ -21,7 +21,7 @@
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self';
-               script-src 'self' 'sha256-FM9335IYB+CagqAQ5LlFs4CWc4d0wQH8kSORA7tA04I=' https://challenges.cloudflare.com;
+               script-src 'self' 'sha256-i2KTYU65BrnzqYQiYYUtbZOaxO/X1rr5It0YQbaGEJI=' https://challenges.cloudflare.com;
                style-src 'self' 'unsafe-inline';
                img-src 'self' data:;
                media-src 'self';
@@ -43,7 +43,7 @@
       NOTE: if you edit this script, recompute its sha256 and update the CSP
       hash above (see infra/cloudfront.tf for the helper command).
     -->
-    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+    <script>(function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s;}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
 
     <!-- SEO + social. These are the home page's values; scripts/prerender.mjs
          rewrites title, description, canonical and og:* for every page. -->
@@ -53,8 +53,7 @@
       content="IAM architect and consultant in London. I design and build identity governance (SailPoint ISC), access management (Okta, Microsoft Entra) and privileged access for regulated organisations of 3,000 to 30,000+ people."
     />
     <meta name="author" content="David Ansa" />
-    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0a0d1f" />
     <meta property="og:site_name" content="David Ansa" />
     <meta property="og:title" content="David Ansa | Identity &amp; Access Management Architect, London" />
     <meta property="og:description" content="IAM architect and consultant in London. I design and build identity governance (SailPoint ISC), access management (Okta, Microsoft Entra) and privileged access for regulated organisations of 3,000 to 30,000+ people." />
