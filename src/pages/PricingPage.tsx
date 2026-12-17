@@ -46,6 +46,11 @@ const initial: FormState = {
   consent: false,
 };
 
+async function sha256Hex(text: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 type Status = "idle" | "submitting" | "sent" | "error";
 
 const Select = ({
@@ -120,22 +125,29 @@ const PricingPage = () => {
 
     setStatus("submitting");
     try {
+      const body = JSON.stringify({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        company: form.company.trim(),
+        role: form.role.trim(),
+        engagement: form.engagement,
+        focus: form.focus,
+        size: form.size,
+        timeline: form.timeline,
+        notes: form.notes.trim(),
+        website: form.website,
+        turnstileToken: token,
+      });
       const res = await fetch(PRICING_API, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          company: form.company.trim(),
-          role: form.role.trim(),
-          engagement: form.engagement,
-          focus: form.focus,
-          size: form.size,
-          timeline: form.timeline,
-          notes: form.notes.trim(),
-          website: form.website,
-          turnstileToken: token,
-        }),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          // CloudFront signs requests to the API with SigV4 (Origin Access
+          // Control), which needs the body's SHA-256 for POSTs.
+          "x-amz-content-sha256": await sha256Hex(body),
+        },
+        body,
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || `Request failed (${res.status}).`);

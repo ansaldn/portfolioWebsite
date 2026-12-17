@@ -27,3 +27,34 @@ variable "rate_limit_per_5min" {
   type        = number
   default     = 2000
 }
+
+variable "enable_pricing_api" {
+  description = "Create the pricing-guide API (Lambda + SES) and route /api/* to it. See README, 'Pricing guide'."
+  type        = bool
+  default     = false
+}
+
+variable "pricing_notify_email" {
+  description = "Where lead notifications go when someone downloads the pricing guide. Also the Reply-To on the visitor's email."
+  type        = string
+  default     = ""
+}
+
+variable "pricing_sender_local_part" {
+  description = "Local part of the sending address, e.g. 'pricing' for pricing@<domain_name>."
+  type        = string
+  default     = "pricing"
+}
+
+variable "turnstile_secret_key" {
+  description = "Cloudflare Turnstile SECRET key, used server-side to verify the human check. Set in terraform.tfvars (gitignored), never commit."
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
+variable "api_rate_limit_per_5min" {
+  description = "WAF rate limit per IP for /api/* requests, per 5 minutes (minimum 10)."
+  type        = number
+  default     = 20
+}

@@ -19,3 +19,6 @@ override.tf.json
 
 # Plan artefacts — never commit.
 *.tfplan
+
+# Lambda build artefacts
+.build/

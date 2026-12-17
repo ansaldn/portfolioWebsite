@@ -51,9 +51,9 @@ resource "aws_cloudfront_response_headers_policy" "security" {
       content_security_policy = join(" ", [
         "default-src 'self';",
         "script-src 'self' 'sha256-FM9335IYB+CagqAQ5LlFs4CWc4d0wQH8kSORA7tA04I=' https://challenges.cloudflare.com;",
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;",
-        "font-src 'self' https://fonts.gstatic.com data:;",
-        "img-src 'self' data: https:;",
+        "style-src 'self' 'unsafe-inline';",
+        "font-src 'self' data:;",
+        "img-src 'self' data:;",
         "connect-src 'self' https://formspree.io https://challenges.cloudflare.com;",
         "frame-src https://challenges.cloudflare.com https://calendar.google.com;",
         "form-action 'self' https://formspree.io;",
@@ -124,6 +124,37 @@ resource "aws_cloudfront_distribution" "site" {
     origin_access_control_id = aws_cloudfront_origin_access_control.site.id
   }
 
+  # Pricing-guide API (pricing_api.tf), only when enabled.
+  dynamic "origin" {
+    for_each = local.pricing_enabled ? [1] : []
+    content {
+      domain_name              = trimsuffix(trimprefix(aws_lambda_function_url.pricing_api[0].function_url, "https://"), "/")
+      origin_id                = "pricing-api-origin"
+      origin_access_control_id = aws_cloudfront_origin_access_control.pricing_api[0].id
+      custom_origin_config {
+        http_port              = 80
+        https_port             = 443
+        origin_protocol_policy = "https-only"
+        origin_ssl_protocols   = ["TLSv1.2"]
+      }
+    }
+  }
+
+  dynamic "ordered_cache_behavior" {
+    for_each = local.pricing_enabled ? [1] : []
+    content {
+      path_pattern               = "/api/*"
+      target_origin_id           = "pricing-api-origin"
+      viewer_protocol_policy     = "https-only"
+      allowed_methods            = ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]
+      cached_methods             = ["GET", "HEAD"]
+      compress                   = true
+      cache_policy_id            = data.aws_cloudfront_cache_policy.caching_disabled.id
+      origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.all_viewer_except_host.id
+      response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+    }
+  }
+
   default_cache_behavior {
     target_origin_id           = "s3-site-origin"
     viewer_protocol_policy     = "redirect-to-https"
@@ -148,19 +179,21 @@ resource "aws_cloudfront_distribution" "site" {
     response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
   }
 
-  # SPA support: client-side routes (e.g. /clients, /services/iam) aren't real
-  # objects in S3, so the bucket returns 403/404. Rewrite both to /index.html
-  # with a 200 so React Router can take over.
+  # Every page is a real object in S3 (the build prerenders them and the
+  # deploy workflow uploads e.g. /clients as text/html), so a missing object
+  # really is a missing page. The private bucket answers 403 for missing
+  # keys; serve the prerendered 404 page with a true 404 status for both.
+  # Note: this applies to /api/* too, so the API never returns 403 or 404.
   custom_error_response {
     error_code            = 403
-    response_code         = 200
-    response_page_path    = "/index.html"
+    response_code         = 404
+    response_page_path    = "/404.html"
     error_caching_min_ttl = 10
   }
   custom_error_response {
     error_code            = 404
-    response_code         = 200
-    response_page_path    = "/index.html"
+    response_code         = 404
+    response_page_path    = "/404.html"
     error_caching_min_ttl = 10
   }
 

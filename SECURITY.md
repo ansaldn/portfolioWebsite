@@ -2,6 +2,8 @@
 
 This document captures the original security pass on `ansaldn/portfolioWebsite`. It's split into: what was fixed in this pass, what you need to verify manually (Auth0), and hardening that has since been implemented on AWS.
 
+> **Update (Dec 2026):** Auth0 has since been removed from the site (it was never used for sign-in), along with Bootstrap. The pricing-guide API in `api/` verifies Turnstile server-side; see `infra/README.md`.
+
 > **Hosting note:** the site now runs entirely on AWS (S3 + CloudFront + WAF), deployed via GitHub Actions on push to `main`. Some items below were originally written while the site was on static hosting without custom response headers; the "deferred" hardening they describe has since been delivered through the CloudFront response-headers policy in `infra/cloudfront.tf`. See the June 2026 section at the end for the current state.
 
 ## Findings fixed in this pass

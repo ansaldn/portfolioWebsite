@@ -1,0 +1,17 @@
+{
+  "name": "davidansa-api",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pricing-guide API for davidansa.com (AWS Lambda behind CloudFront /api/*).",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.mjs --bundle --platform=node --target=node22 --format=esm --minify --outfile=dist/index.mjs --external:@aws-sdk/* --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\"",
+    "test": "node --test --experimental-strip-types test/api.test.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

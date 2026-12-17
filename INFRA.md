@@ -126,11 +126,10 @@ the "Enable the forms & booking" section of `README.md` for details:
 
 | Variable                   | Value                                      |
 | -------------------------- | ------------------------------------------ |
-| `VITE_AUTH0_DOMAIN`        | your Auth0 tenant                          |
-| `VITE_AUTH0_CLIENT_ID`     | your Auth0 SPA client ID                   |
 | `VITE_FORMSPREE_ENDPOINT`  | your Formspree form URL                    |
 | `VITE_TURNSTILE_SITE_KEY`  | Cloudflare Turnstile site key (public)     |
 | `VITE_GCAL_EMBED_URL`      | Google Calendar appointment-schedule embed |
+| `VITE_PRICING_API`         | `/api/pricing-request`, once the pricing API is applied |
 
 All `VITE_*` values are public (embedded in the client bundle), so set them as
 repository **variables**, not secrets. Never put a Turnstile *secret* key or
@@ -220,8 +219,8 @@ Actions redeploy.
 
 ### Tightening the CSP
 
-The CSP currently allows `'unsafe-inline'` for `style-src` because Bootstrap
-and several React libraries ship inline styles. To tighten:
+The CSP currently allows `'unsafe-inline'` for `style-src` because a few
+components use inline `style` attributes. To tighten:
 
 1. Inventory inline styles in DevTools → Console.
 2. Switch to nonce-based CSP — requires the build pipeline to generate a

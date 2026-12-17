@@ -12,20 +12,37 @@ via GitHub Actions on push to `main`.
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # type-check + production build to dist/
+npm run build    # type-check, build, then prerender every page into dist/
 npm run lint
 ```
 
 The site has light and dark themes (it follows the visitor's OS setting on a
 first visit, with a toggle in the header) and these pages: Home, Clients,
-Services, **For business** (`/business`), **Book a call** (`/engage`), and
-Contact.
+Services, **Working together** (`/business`), **Pricing guide** (`/pricing`),
+**Book a call** (`/engage`) and Contact.
+
+### How pages are built
+
+`npm run build` renders every page to static HTML (`scripts/prerender.mjs`)
+with its own title, description, canonical URL and share tags from
+`src/data/pages.ts`, and writes `404.html`, `sitemap.xml` and `robots.txt`.
+React then takes over in the browser. To add a page: add its route in
+`src/App.tsx` and an entry in `src/data/pages.ts`.
+
+### Content
+
+All copy lives in `src/data/`: `clients.ts` (every engagement; `earlier: true`
+puts a role in the compact "Earlier roles" table), `programmes.ts` (home page
+case studies), `services.ts`, `business.ts`, `skills.ts` and
+`credentials.ts` (move a certification from `previousCertifications` back to
+`currentCertifications` when it's renewed). No prices appear anywhere on the
+site; they live only in `api/src/pricing.mjs`.
 
 ## Enable the forms & booking
 
-Everything works out of the box in a **demo mode** (the contact form falls back
-to a mailto link, the engagement form uses Cloudflare's "always passes" test
-CAPTCHA, and the booking step shows a mailto fallback). To switch to live
+Without these the site still works: the contact form and booking step point
+visitors to LinkedIn, and the human check uses Cloudflare's "always passes"
+test key (with a note shown only in local development). To switch to live
 behaviour, set the environment variables below. All of them are **public**
 values baked into the client bundle — never put a secret key in a `VITE_*`
 variable.
@@ -72,10 +89,14 @@ GitHub **repository variables** (Settings → Secrets and variables → Actions 
 > The booking calendar only appears **after** a visitor fills the engagement
 > form and passes the Turnstile check, so it's gated by real details + CAPTCHA.
 
-### 4. (Optional) Auth0
+### 4. Pricing guide (`VITE_PRICING_API`)
 
-`VITE_AUTH0_DOMAIN` and `VITE_AUTH0_CLIENT_ID` enable the Auth0 SPA flow for any
-future gated/CIAM content. The site renders fine without them.
+The `/pricing` form emails visitors a link to a PDF pricing guide tailored to
+what they entered. It needs the API in `api/` deployed through Terraform
+first: see "Pricing guide" in `infra/README.md`. Then set
+`VITE_PRICING_API=/api/pricing-request`. Until then the page shows a short
+"book a call instead" note. All figures in the guide come from
+`api/src/pricing.mjs`.
 
 ## Deploy
 
